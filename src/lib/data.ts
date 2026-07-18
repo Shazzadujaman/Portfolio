@@ -87,7 +87,7 @@ export const personalInfo = {
   codechef: "https://www.codechef.com/users/hemal_007",
   leetcode: "https://leetcode.com/Geek_007",
   resumeUrl: "/resume.pdf",
-  profileImage: "/images/profile.jpg",
+  profileImage: "/images/WhatsApp Image 2026-07-18 at 1.12.05 PM.jpeg",
   bio: `I'm a passionate Software Engineer and AI Automation enthusiast from Bangladesh, currently pursuing a BSc in Computer Science & Engineering at Islamic University. I specialize in building modern web applications with Django & Python, crafting intelligent automation workflows, and solving complex algorithmic challenges.`,
   shortBio: `Building modern software systems and AI-powered automation solutions. 1200+ competitive programming problems solved across multiple platforms.`,
 };

@@ -151,36 +151,16 @@ export default function Hero() {
           <div className="absolute -z-10 w-[350px] h-[350px] bg-purple-500/10 blur-[100px] rounded-full pointer-events-none" />
           <div className="absolute -z-10 w-[250px] h-[250px] bg-blue-500/5 blur-[90px] rounded-full pointer-events-none" />
 
-          <div className="relative w-[280px] h-[280px] lg:w-[320px] lg:h-[320px] select-none pointer-events-none">
-            {/* Animated glowing ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 rounded-full p-[3px] bg-[conic-gradient(from_0deg,theme(colors.blue.500),theme(colors.purple.500),theme(colors.blue.500))]"
-            >
-              <div className="w-full h-full rounded-full bg-slate-950 p-[3px]" />
-            </motion.div>
-
-            {/* Pulsing glow behind */}
-            <motion.div
-              animate={{ scale: [1, 1.08, 1], opacity: [0.5, 0.8, 0.5] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/30 to-purple-500/30 blur-xl"
+          <div className="relative w-[280px] h-[280px] lg:w-[320px] lg:h-[320px] select-none pointer-events-none rounded-full overflow-hidden">
+            <Image
+              src={personalInfo.profileImage}
+              alt={personalInfo.name}
+              fill
+              sizes="(max-width: 768px) 280px, 320px"
+              className="object-cover object-top rounded-full"
+              style={{ filter: 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4))' }}
+              priority
             />
-
-            {/* Profile image */}
-            <div className="relative w-full h-full rounded-full overflow-hidden p-[3px]">
-              <div className="w-full h-full rounded-full overflow-hidden bg-slate-950 p-[3px]">
-                <Image
-                  src={personalInfo.profileImage}
-                  alt={personalInfo.name}
-                  fill
-                  sizes="(max-width: 768px) 280px, 320px"
-                  className="object-cover object-top rounded-full"
-                  priority
-                />
-              </div>
-            </div>
           </div>
         </motion.div>
       </div>

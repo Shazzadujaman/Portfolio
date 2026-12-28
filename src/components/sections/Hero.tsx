@@ -3,35 +3,21 @@ import Image from 'next/image';
 import { hero, person } from '@/lib/data';
 import { findImage, resumeUrl } from '@/lib/assets';
 
-const photoFrame = 'aspect-[4/5] w-44 shrink-0 rounded-lg md:w-72';
-
 function Photo() {
-  const src = findImage('images/profile');
+  const src = findImage('shazzadujaman-photo');
+  if (!src) return null;
 
-  if (src) {
-    return (
-      <Image
-        src={src}
-        alt={person.name}
-        width={576}
-        height={720}
-        sizes="(max-width: 768px) 176px, 288px"
-        className={`${photoFrame} object-cover object-top`}
-        preload
-      />
-    );
-  }
-
-  // Reserves the space while working locally. Never shown on the live site.
-  if (process.env.NODE_ENV === 'development') {
-    return (
-      <div className={`${photoFrame} flex items-end bg-neutral-200 p-4 text-base leading-snug text-neutral-700`}>
-        Office photo goes here
-      </div>
-    );
-  }
-
-  return null;
+  return (
+    <Image
+      src={src}
+      alt={person.name}
+      width={576}
+      height={720}
+      sizes="(max-width: 768px) 176px, 288px"
+      className="aspect-[4/5] w-44 shrink-0 rounded-lg object-cover object-top md:w-72"
+      preload
+    />
+  );
 }
 
 export default function Hero() {

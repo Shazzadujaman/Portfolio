@@ -10,7 +10,7 @@ function Screenshot({ project }: { project: Project }) {
     return (
       <div
         aria-hidden="true"
-        className="flex aspect-video items-center justify-center border-b border-line bg-neutral-200 p-5 text-center text-xl text-neutral-700"
+        className="flex aspect-video items-end border-b border-line bg-tint p-5 text-[1.75rem] font-semibold leading-tight text-accent sm:p-6 lg:text-4xl"
       >
         {project.name}
       </div>
@@ -18,7 +18,7 @@ function Screenshot({ project }: { project: Project }) {
   }
 
   return (
-    <div className="relative aspect-video border-b border-line bg-neutral-200">
+    <div className="relative aspect-video border-b border-line bg-tint">
       <Image
         src={src}
         alt={`Screenshot of ${project.name}`}

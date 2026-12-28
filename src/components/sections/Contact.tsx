@@ -1,5 +1,4 @@
 import { person } from '@/lib/data';
-import { resumeUrl } from '@/lib/assets';
 import Section from '@/components/ui/Section';
 
 export default function Contact() {
@@ -7,7 +6,6 @@ export default function Contact() {
     { label: 'Email', text: person.email, href: `mailto:${person.email}` },
     { label: 'LinkedIn', text: 'shazzadujaman-hemal', href: person.linkedin },
     { label: 'GitHub', text: 'Shazzadujaman', href: person.github },
-    ...(resumeUrl ? [{ label: 'Resume', text: 'Open PDF', href: resumeUrl }] : []),
   ];
 
   return (

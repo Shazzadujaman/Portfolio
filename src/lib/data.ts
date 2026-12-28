@@ -2,9 +2,9 @@
 //
 // Images and the resume are picked up by filename at build time. Drop a file in
 // place, rebuild, and it appears. Nothing here needs to change.
-//   public/images/profile.jpg      hero photo
-//   public/projects/<slug>.png     project screenshot (16:9, at least 1600px wide)
-//   public/resume.pdf              resume links in the header, hero and contact
+//   public/shazzadujaman-photo.jpg    hero photo
+//   public/shazzadujaman-resume.pdf   resume links in the header and hero
+//   public/projects/<slug>.png        project screenshot (16:9, about 1600px wide)
 
 export const siteUrl = 'https://shazzadujaman-portfolio.netlify.app';
 
@@ -32,7 +32,7 @@ export const proof = [
 ];
 
 export const about = [
-  'I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications. Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
+  'I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications. Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra-University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
 ];
 
 export interface Job {
@@ -52,10 +52,10 @@ export const experience: Job[] = [
     period: 'June 2026 – Present',
     summary: 'I work mainly with Python, FastAPI, PostgreSQL and SQLAlchemy, plus Next.js on the frontend.',
     points: [
-      'Noruva AI: I work on the backend, including REST APIs, database integration and the AI features behind the real-time assistant.',
+      'Noruva AI: I work on the backend, including REST APIs, database integration and the AI features behind a real-time assistant you can talk to.',
       'Torii: I work on the backend and AI parts, including document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.',
-      'REVFORGE OS: I built the lead engine, which finds published business emails, verifies them, and passes only verified addresses to the sending pipeline I also built.',
-      'PBaaS: I’m building this now. It turns one uploaded video into AI avatar videos for social media.',
+      'REVFORGE OS: I built the lead engine, including finding published business emails, the email verification gate and the sending pipeline.',
+      'PBaaS: I’m building this now. One short video becomes an AI avatar that makes weekly videos.',
     ],
   },
 ];
@@ -76,44 +76,43 @@ export const projects: Project[] = [
     slug: 'noruva-ai',
     name: 'Noruva AI',
     description:
-      'Asking an AI for help usually means stopping to type. Noruva AI listens instead, and answers in real time.',
+      'A real-time AI assistant you can talk to. I work on its backend: the APIs, the database and the AI features.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets'],
   },
   {
     slug: 'torii',
     name: 'Torii',
     description:
-      'Immigration applications involve a lot of documents, eligibility rules and forms. Torii processes the documents, gives eligibility guidance and prepares the forms automatically.',
+      'Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
-  },
-  {
-    slug: 'pbaas',
-    name: 'PBaaS',
-    description:
-      'Personal Branding as a Service, for people who want to post video without filming every time. You upload one video and get AI avatar videos for social media.',
-    stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion'],
-  },
-  {
-    slug: 'meeting-ai-assistant',
-    name: 'Meeting AI Assistant',
-    description:
-      'An assistant that helps you prepare for a specific meeting. It writes personalized questions, gives feedback in real time and uses RAG to find relevant context.',
-    stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
-  },
-  {
-    slug: 'bank-management-system',
-    name: 'Bank Management System',
-    description:
-      'A web banking system with deposits, transfers, loan requests and email OTP. Admins can approve or reject loans and freeze accounts.',
-    stack: ['Django', 'PostgreSQL', 'REST API'],
-    repo: 'https://github.com/Shazzadujaman/Bank_management_system',
   },
   {
     slug: 'revforge-os',
     name: 'REVFORGE OS',
     description:
-      'Autonomous B2B lead generation and outbound email automation with AI agents. It finds leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
+      'Autonomous B2B lead generation and outbound email automation with AI agents. It finds real leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'email automation APIs'],
+  },
+  {
+    slug: 'pbaas',
+    name: 'PBaaS',
+    description:
+      'Personal Branding as a Service. You upload one 2-minute video and get an AI avatar with your cloned voice that makes weekly videos.',
+    stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
+  },
+  {
+    slug: 'meeting-ai',
+    name: 'Meeting AI Assistant',
+    description: 'My personal project. It gives you AI help during meetings and interviews.',
+    stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
+  },
+  {
+    slug: 'bank-system',
+    name: 'Bank Management System',
+    description:
+      'An earlier project of mine: web banking with deposits, transfers, loan requests and email OTP. Admins can approve or reject loans and freeze accounts.',
+    stack: ['Django', 'PostgreSQL', 'REST API'],
+    repo: 'https://github.com/Shazzadujaman/Bank_management_system',
   },
 ];
 
@@ -129,15 +128,15 @@ export const competitive = {
   solutions: 'https://github.com/Shazzadujaman/XPSC',
   profiles: [
     { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal_404' },
-    { platform: 'CodeChef', detail: '2 star', url: 'https://www.codechef.com/users/hemal_007' },
+    { platform: 'CodeChef', detail: '2-star', url: 'https://www.codechef.com/users/hemal_007' },
     { platform: 'LeetCode', detail: '', url: 'https://leetcode.com/Geek_007' },
   ],
 };
 
 export const achievements = [
-  { result: '1st Runners Up', event: 'ICT Olympiad, NSTU' },
-  { result: 'Champion team', event: 'Intra University Programming Contest' },
-  { result: '2nd Runner Up', event: 'CPU Programming Contest' },
+  { result: '1st Runners-Up', event: 'ICT Olympiad, NSTU' },
+  { result: 'Champion team', event: 'Intra-University Programming Contest' },
+  { result: '2nd Runner-Up', event: 'CPU Programming Contest' },
 ];
 
 export const leadership: Job[] = [
@@ -146,7 +145,7 @@ export const leadership: Job[] = [
     organization: 'IU Science Club',
     place: 'Islamic University, Kushtia',
     period: '2024 – Present',
-    summary: 'Organized the 1st National Science Fest and the Intra University Programming Contest.',
+    summary: 'Organized the 1st National Science Fest and the Intra-University Programming Contest.',
     points: [],
   },
   {

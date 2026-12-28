@@ -8,22 +8,23 @@ import PbaasDemo from './PbaasDemo';
 import RevforgeDemo from './RevforgeDemo';
 import ToriiDemo from './ToriiDemo';
 
-const demos: Record<string, React.ComponentType> = {
-  'noruva-ai': NoruvaDemo,
-  torii: ToriiDemo,
-  'revforge-os': RevforgeDemo,
-  pbaas: PbaasDemo,
-  'meeting-ai': MeetingDemo,
+// `bar` matches the bar with the project name to the background of its demo.
+const demos: Record<string, { Demo: React.ComponentType; bar: string }> = {
+  'noruva-ai': { Demo: NoruvaDemo, bar: 'border-white/15 bg-forest text-white' },
+  torii: { Demo: ToriiDemo, bar: 'border-line bg-tint' },
+  'revforge-os': { Demo: RevforgeDemo, bar: 'border-line bg-tint' },
+  pbaas: { Demo: PbaasDemo, bar: 'border-white/20 bg-accent text-white' },
+  'meeting-ai': { Demo: MeetingDemo, bar: 'border-line bg-tint' },
 };
 
-/** The demo, plus the real screenshot once its file exists in public/projects. */
+/** The demo under a bar with the project name, or the real screenshot plus the demo once its file exists. */
 export default function ProjectMedia({ slug, name, screenshot }: { slug: string; name: string; screenshot: string | null }) {
   const [view, setView] = useState<'screenshot' | 'demo'>(screenshot ? 'screenshot' : 'demo');
-  const Demo = demos[slug];
+  const { Demo, bar } = demos[slug];
 
   return (
     <div className="flex h-full flex-col">
-      {screenshot && (
+      {screenshot ? (
         <div className="flex border-b border-line" role="group" aria-label={`${name} preview`}>
           {(['screenshot', 'demo'] as const).map((option) => (
             <button
@@ -37,6 +38,8 @@ export default function ProjectMedia({ slug, name, screenshot }: { slug: string;
             </button>
           ))}
         </div>
+      ) : (
+        <p className={`flex min-h-12 items-center border-b px-5 text-base font-medium sm:px-6 ${bar}`}>{name} demo</p>
       )}
       {view === 'screenshot' && screenshot ? (
         <div className="relative aspect-video grow bg-tint">
@@ -45,7 +48,7 @@ export default function ProjectMedia({ slug, name, screenshot }: { slug: string;
             alt={`Screenshot of ${name}`}
             fill
             sizes="(max-width: 768px) 100vw, 620px"
-            className="object-cover object-top"
+            className="object-cover object-top-left"
           />
         </div>
       ) : (

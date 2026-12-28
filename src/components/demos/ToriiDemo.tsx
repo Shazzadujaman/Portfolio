@@ -33,7 +33,7 @@ export default function ToriiDemo() {
           ))}
         </div>
       </fieldset>
-      <dl className="grow rounded-lg border border-line bg-white px-4 py-1 text-base">
+      <dl className="grid grow rounded-lg border border-line bg-white px-4 py-1 text-base">
         {fields.map(({ label, needs }) => (
           <div key={label} className="flex items-center justify-between gap-4 border-b border-line py-2 last:border-0">
             <dt>{label}</dt>

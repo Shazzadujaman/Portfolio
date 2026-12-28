@@ -4,7 +4,8 @@
 // place, rebuild, and it appears. Nothing here needs to change.
 //   public/shazzadujaman-photo.jpg    hero photo
 //   public/shazzadujaman-resume.pdf   resume links in the header and hero
-//   public/projects/<slug>.png        project screenshot (16:9, about 1600px wide)
+//   public/projects/<slug>.png        project screenshot (16:9, about 1600px wide).
+//                                     public/<slug>.png works too.
 
 export const siteUrl = 'https://shazzadujaman-portfolio.netlify.app';
 
@@ -42,18 +43,19 @@ export interface Point {
   text: string;
 }
 
-export interface Job {
-  role: string;
+/** A job, a degree or a club role. */
+export interface Entry {
+  title: string;
   organization: string;
   place: string;
   period: string;
-  summary: string;
-  points: Point[];
+  summary?: string;
+  points?: Point[];
 }
 
-export const experience: Job[] = [
+export const experience: Entry[] = [
   {
-    role: 'Junior Software Engineer',
+    title: 'Junior Software Engineer',
     organization: 'NoruvaLabs',
     place: 'Remote',
     period: 'June 2026 – Present',
@@ -88,14 +90,12 @@ export interface Project {
   name: string;
   description: string;
   stack: string[];
-  /** Skills the stack implies, such as Python for FastAPI. Used by the skills section. */
-  alsoUses?: string[];
-  /** Real repository only, never the GitHub profile. */
-  repo?: string;
   live?: string;
+  /** Public repository of this project only. Never a private one, never the GitHub profile. */
+  repo?: string;
 }
 
-// TODO(Shazzadujaman): add `repo` or `live` where a public link exists.
+// TODO(Shazzadujaman): add `repo` when a project gets a public repository.
 export const projects: Project[] = [
   {
     slug: 'noruva-ai',
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     description:
       'A real-time AI assistant you can talk to. I work on its backend: the APIs, the database and the AI features.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets'],
-    alsoUses: ['Python', 'REST APIs', 'React'],
+    live: 'https://ai.noruvalabs.com',
   },
   {
     slug: 'torii',
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     description:
       'Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
-    alsoUses: ['Python', 'React'],
+    live: 'https://visa.noruvalabs.com',
   },
   {
     slug: 'revforge-os',
@@ -119,7 +119,6 @@ export const projects: Project[] = [
     description:
       'Autonomous B2B lead generation and outbound email automation with AI agents. It finds real leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'email automation APIs'],
-    alsoUses: ['React'],
   },
   {
     slug: 'pbaas',
@@ -127,14 +126,12 @@ export const projects: Project[] = [
     description:
       'Personal Branding as a Service. You upload one 2-minute video and get an AI avatar with your cloned voice that makes weekly videos.',
     stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
-    alsoUses: ['React'],
   },
   {
     slug: 'meeting-ai',
     name: 'Meeting AI Assistant',
     description: 'My personal project. It gives you AI help during meetings and interviews.',
     stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
-    alsoUses: ['Python', 'RAG', 'React'],
   },
 ];
 
@@ -146,7 +143,7 @@ export const skills = [
 ];
 
 export const competitive = {
-  summary: '1200+ problems solved across all online judges combined.',
+  summary: '1200+ competitive programming problems solved',
   solutions: 'https://github.com/Shazzadujaman/XPSC',
   profiles: [
     { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal__404' },
@@ -157,35 +154,44 @@ export const competitive = {
 
 export const achievements = [
   { result: '1st Runners-Up', event: 'ICT Olympiad, NSTU' },
-  { result: 'Champion team', event: 'Intra-University Programming Contest' },
+  { result: 'Champion team', event: 'Intra-University Programming Contest, IT Club' },
   { result: '2nd Runner-Up', event: 'CPU Programming Contest' },
 ];
 
-export const leadership: Job[] = [
+export const leadership: Entry[] = [
   {
-    role: 'Joint Organizing Secretary',
+    title: 'Joint Organizing Secretary',
     organization: 'IU Science Club',
     place: 'Islamic University, Kushtia',
     period: '2024 – Present',
-    summary: 'Organized the 1st National Science Fest and the Intra-University Programming Contest.',
-    points: [],
+    summary:
+      'I organized the 1st National Science Fest and the Intra-University Programming Contest, and handled event communication, scheduling and reports to the executive committee.',
   },
   {
-    role: 'Batch Coordinator',
+    title: 'Batch Coordinator',
     organization: 'Competitive Programmers Union (CPU)',
     place: 'Islamic University, Kushtia',
     period: '2022 – Present',
-    summary: '',
-    points: [],
+    summary: 'I compete regularly and work with other members in contest preparation sessions.',
   },
 ];
 
-export const education = {
-  degree: 'BSc in Computer Science and Engineering',
-  school: 'Islamic University, Kushtia',
-  graduation: 'Expected graduation 2027',
-  cgpa: 'CGPA 3.42',
-};
+export const education: Entry[] = [
+  {
+    title: 'BSc in Computer Science and Engineering',
+    organization: 'Islamic University',
+    place: 'Kushtia',
+    period: '2021 – Present',
+    summary:
+      'Expected graduation 2027. CGPA 3.42. Courses include data structures and algorithms, object-oriented programming, operating systems, databases and computer networks.',
+  },
+  {
+    title: 'Higher Secondary Certificate (HSC), Science',
+    organization: 'Noakhali Government College',
+    place: 'Noakhali',
+    period: '2018 – 2020',
+  },
+];
 
 export const navLinks = [
   { name: 'Experience', href: '/#experience' },

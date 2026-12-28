@@ -19,9 +19,19 @@ async function request(name: ResourceName): Promise<Result> {
   }
 }
 
+/** Formats JSON with lists of words on one line, so more of the answer fits on screen. */
+function format(value: unknown, indent = ''): string {
+  if (typeof value !== 'object' || value === null) return JSON.stringify(value);
+  const isList = Array.isArray(value);
+  if (isList && value.every((item) => typeof item === 'string')) return `[${value.map((item) => JSON.stringify(item)).join(', ')}]`;
+  const inner = `${indent}  `;
+  const rows = Object.entries(value).map(([key, item]) => `${inner}${isList ? '' : `${JSON.stringify(key)}: `}${format(item, inner)}`);
+  return `${isList ? '[' : '{'}\n${rows.join(',\n')}\n${indent}${isList ? ']' : '}'}`;
+}
+
 /** Colors keys and strings in formatted JSON. */
 function Json({ value }: { value: unknown }) {
-  const parts = JSON.stringify(value, null, 2).split(/("(?:[^"\\]|\\.)*"(?:\s*:)?)/);
+  const parts = format(value).split(/("(?:[^"\\]|\\.)*"(?:\s*:)?)/);
   return parts.map((part, index) => {
     if (!part.startsWith('"')) return <span key={index}>{part}</span>;
     return (
@@ -33,9 +43,9 @@ function Json({ value }: { value: unknown }) {
 }
 
 export default function ApiConsole() {
-  const [active, setActive] = useState<ResourceName>('me');
-  const latest = useRef<ResourceName>('me');
-  const [result, setResult] = useState<Result>({ body: resources.me, status: 'Pick an endpoint to send a request' });
+  const [active, setActive] = useState<ResourceName>('experience');
+  const latest = useRef<ResourceName>('experience');
+  const [result, setResult] = useState<Result>({ body: resources.experience, status: '' });
 
   const send = async (name: ResourceName) => {
     setActive(name);
@@ -46,22 +56,25 @@ export default function ApiConsole() {
   };
 
   return (
-    <div className="min-w-0">
-      <h2 className="text-title font-semibold leading-tight">This site has an API. Try it.</h2>
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Endpoints">
-        {resourceNames.map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={name === active}
-            onClick={() => send(name)}
-            className={`chip font-mono ${name === active ? 'border-white bg-white text-forest' : 'border-white/40 hover:border-white'}`}
-          >
-            /{name}
-          </button>
-        ))}
+    <div className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-[17rem_1fr] lg:grid-cols-[22rem_1fr] lg:gap-x-16">
+      <div>
+        <h2 className="text-title font-semibold leading-tight">This site has an API. Try it.</h2>
+        <p className="mt-2 text-mint">Pick an endpoint to send a real request. The answer comes back as JSON.</p>
+        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Endpoints">
+          {resourceNames.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === active}
+              onClick={() => send(name)}
+              className={`chip font-mono ${name === active ? 'border-white bg-white text-forest' : 'border-white/40 hover:border-white'}`}
+            >
+              /{name}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="mt-4 overflow-hidden rounded-xl bg-black/30">
+      <div className="min-w-0 overflow-hidden rounded-xl bg-black/30">
         <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 border-b border-white/15 px-4 py-1 text-base">
           <p className="font-mono">GET /api/{active}</p>
           <p role="status" className={result.failed ? 'text-amber' : 'text-mint'}>
@@ -71,17 +84,17 @@ export default function ApiConsole() {
         <pre
           tabIndex={0}
           aria-label="Response"
-          className="h-[23.5rem] overflow-auto whitespace-pre-wrap p-4 font-mono text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]"
+          className="h-76 overflow-auto lg:h-64 whitespace-pre-wrap p-4 font-mono text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]"
         >
           {result.body !== null && <Json value={result.body} />}
         </pre>
+        <CopyButton
+          key={active}
+          text={`curl ${siteUrl}/api/${active}`}
+          label="Copy as curl"
+          className="min-h-12 w-full border-t border-white/15 px-4 text-left text-base underline underline-offset-4 hover:text-amber"
+        />
       </div>
-      <CopyButton
-        key={active}
-        text={`curl ${siteUrl}/api/${active}`}
-        label="Copy as curl"
-        className="mt-2 min-h-11 underline underline-offset-4 hover:text-amber"
-      />
     </div>
   );
 }

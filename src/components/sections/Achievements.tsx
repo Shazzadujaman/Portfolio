@@ -5,12 +5,12 @@ import Section from '@/components/ui/Section';
 const squares = 120;
 const codeforces = 70;
 
-export default function Competitive() {
+export default function Achievements() {
   return (
-    <Section id="competitive" title="Competitive programming" stacked>
+    <Section id="achievements" title="Achievements" stacked>
       <div className="grid gap-10 md:grid-cols-[3fr_2fr] md:gap-14">
         <div>
-          <p className="md:text-xl">{competitive.summary}</p>
+          <h3 className="text-item font-semibold leading-tight">{competitive.summary}</h3>
           <div
             role="img"
             aria-label="120 squares, one for every 10 problems. 70 are Codeforces, 50 are other judges."

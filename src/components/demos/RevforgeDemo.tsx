@@ -21,7 +21,7 @@ export default function RevforgeDemo() {
           Run again
         </button>
       </div>
-      <ul className="grow rounded-lg border border-line bg-white px-4 py-1 text-base">
+      <ul className="grid grow rounded-lg border border-line bg-white px-4 py-1 text-base">
         {leads.map(({ email, valid }, index) => {
           const checked = step > index;
           const status = !checked ? 'Found' : !valid ? 'Blocked' : done ? 'Sent' : 'Verified';

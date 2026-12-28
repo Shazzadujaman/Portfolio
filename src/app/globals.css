@@ -3,12 +3,12 @@
 @theme inline {
   --font-sans: var(--font-hind), system-ui, sans-serif;
 
-  /* max-w-page: the content width shared by every section. */
-  --container-page: 68.75rem;
+  /* max-w-page: 1100px of content plus the 32px side padding every section adds. */
+  --container-page: 72.75rem;
 
   /* text-title for section headings, text-item for job and project names. */
-  --text-title: 2rem;
-  --text-item: 1.375rem;
+  --text-title: 1.75rem;
+  --text-item: 1.25rem;
 
   --color-paper: #ffffff;
   --color-ink: #1c1c1c;

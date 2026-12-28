@@ -20,7 +20,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
           <p className="mt-1 flex flex-wrap gap-x-6">
             {project.live && (
               <a href={project.live} target="_blank" rel="noopener noreferrer" className="link">
-                Open {project.name}
+                See {project.name} live
               </a>
             )}
             {project.repo && (
@@ -31,7 +31,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
           </p>
         )}
       </div>
-      <ProjectMedia slug={project.slug} name={project.name} screenshot={findImage(`projects/${project.slug}`)} />
+      <ProjectMedia slug={project.slug} name={project.name} screenshot={findImage(project.slug)} />
     </article>
   );
 }

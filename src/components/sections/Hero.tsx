@@ -11,16 +11,15 @@ export default function Hero() {
     { name: 'LinkedIn', href: person.linkedin },
     ...(resumeUrl ? [{ name: 'Resume', href: resumeUrl }] : []),
   ];
-  const columns = 'mx-auto grid max-w-page px-5 md:grid-cols-[1fr_17rem] md:gap-x-10 md:px-8 lg:grid-cols-[1fr_26rem] lg:gap-x-16';
 
   return (
     <section id="top">
-      <div className={`${columns} items-end gap-y-8 pt-10 md:pt-14`}>
-        <div className="md:pb-14">
-          <h1 className="text-[2.75rem] font-semibold leading-[1.04] tracking-tight md:text-[3.25rem] lg:text-[4.5rem]">
+      <div className="mx-auto grid max-w-page items-center gap-x-10 gap-y-8 px-5 pt-10 md:grid-cols-[1fr_17rem] md:px-8 md:pt-12 lg:grid-cols-[1fr_26rem] lg:gap-x-16">
+        <div className="pb-2 md:pb-12">
+          <h1 className="text-[2.625rem] font-semibold leading-[1.06] tracking-tight md:text-5xl lg:text-[4rem]">
             {hero.headline}
           </h1>
-          <p className="mt-6 max-w-xl leading-relaxed md:text-xl md:leading-relaxed">{hero.intro}</p>
+          <p className="mt-5 max-w-xl leading-relaxed md:text-xl md:leading-relaxed">{hero.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#projects" className="button button-primary">
               See projects
@@ -48,21 +47,21 @@ export default function Hero() {
             width={768}
             height={960}
             sizes="(max-width: 768px) 100vw, 416px"
-            className="relative -mb-16 aspect-[4/5] w-full rounded-xl object-cover md:-mb-20 lg:aspect-[3/4]"
+            className="relative -mb-12 aspect-[4/5] w-full self-end rounded-xl object-cover"
             preload
           />
         )}
       </div>
       <div className="on-dark bg-forest text-white">
-        <div className={`${columns} gap-y-10 pb-12 md:pb-16 ${photo ? 'pt-28' : 'pt-12'} md:pt-14`}>
-          <ApiConsole />
-          <ul aria-label="At a glance" className={`divide-y divide-white/20 self-start ${photo ? 'md:mt-16' : ''}`}>
+        <div className={`mx-auto max-w-page px-5 pb-12 md:px-8 md:pb-14 ${photo ? 'pt-18 md:pt-22' : 'pt-10'}`}>
+          <ul aria-label="At a glance" className="divide-y divide-white/20 border-b border-white/20 md:flex md:divide-x md:divide-y-0 md:pb-8">
             {proof.map((item) => (
-              <li key={item} className="py-3.5 text-lg leading-snug">
+              <li key={item} className="py-3.5 text-lg leading-snug md:px-6 md:py-1 md:first:pl-0 lg:px-9">
                 {item}
               </li>
             ))}
           </ul>
+          <ApiConsole />
         </div>
       </div>
     </section>

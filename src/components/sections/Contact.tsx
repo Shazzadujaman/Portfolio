@@ -3,14 +3,14 @@ import CopyButton from '@/components/ui/CopyButton';
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="on-dark bg-forest py-14 text-white md:py-20">
+    <section id="contact" aria-labelledby="contact-title" className="on-dark bg-forest py-12 text-white md:py-16">
       <div className="mx-auto max-w-page px-5 md:px-8">
         <h2 id="contact-title" className="text-title font-semibold leading-tight">
           Contact
         </h2>
         <a
           href={`mailto:${person.email}`}
-          className="mt-4 block w-fit py-2 text-[1.4375rem] font-semibold leading-tight tracking-tight underline decoration-white/40 decoration-2 underline-offset-8 transition-colors hover:decoration-amber sm:text-4xl lg:text-6xl"
+          className="mt-4 block w-fit py-2 text-[1.4375rem] font-semibold leading-tight tracking-tight underline decoration-white/40 decoration-2 underline-offset-8 transition-colors hover:decoration-amber sm:text-4xl lg:text-5xl"
         >
           {person.email}
         </a>

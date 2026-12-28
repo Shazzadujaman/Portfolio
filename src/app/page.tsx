@@ -1,6 +1,6 @@
 import About from '@/components/sections/About';
+import Achievements from '@/components/sections/Achievements';
 import Background from '@/components/sections/Background';
-import Competitive from '@/components/sections/Competitive';
 import Contact from '@/components/sections/Contact';
 import Experience from '@/components/sections/Experience';
 import Hero from '@/components/sections/Hero';
@@ -15,7 +15,7 @@ export default function Home() {
       <Experience />
       <Projects />
       <Skills />
-      <Competitive />
+      <Achievements />
       <Background />
       <Contact />
     </>

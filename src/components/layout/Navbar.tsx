@@ -62,13 +62,13 @@ export default function Navbar({ resumeUrl }: { resumeUrl: string | null }) {
               </li>
             ))}
             {resumeUrl && (
-              <li>
+              <li className="md:flex md:items-center md:pb-0.5">
                 <a
                   href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="flex min-h-11 items-center border-b-2 border-transparent transition-colors hover:text-accent md:min-h-16"
+                  className="flex min-h-11 items-center transition-colors hover:text-accent md:rounded-md md:border md:border-ink md:px-4 md:hover:border-accent"
                 >
                   Resume
                 </a>

@@ -4,10 +4,13 @@ import path from 'node:path';
 const publicDir = path.join(process.cwd(), 'public');
 const imageTypes = ['png', 'jpg', 'jpeg', 'webp'];
 
-/** URL of an image in public/, whatever its extension, or null if it isn't there yet. */
+/** URL of an image in public/projects/ or public/, whatever its extension, or null if it isn't there yet. */
 export function findImage(name: string): string | null {
-  const type = imageTypes.find((ext) => existsSync(path.join(publicDir, `${name}.${ext}`)));
-  return type ? `/${name}.${type}` : null;
+  for (const folder of ['projects/', '']) {
+    const type = imageTypes.find((ext) => existsSync(path.join(publicDir, `${folder}${name}.${ext}`)));
+    if (type) return `/${folder}${name}.${type}`;
+  }
+  return null;
 }
 
 const resumeFile = 'shazzadujaman-resume.pdf';

@@ -25,10 +25,13 @@ export const hero = {
     'Shazzadujaman Hemal, Junior Software Engineer at NoruvaLabs. Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.',
 };
 
+// Problems solved, rounded down. The proof row, the achievements and the chart all use these.
+export const solved = { total: 1000, codeforces: 600 };
+
 // Shown under the hero.
 export const proof = [
   'At NoruvaLabs since June 2026',
-  '1200+ problems solved',
+  `${solved.total}+ problems solved`,
   'BSc CSE, Islamic University (2027)',
 ];
 
@@ -143,10 +146,10 @@ export const skills = [
 ];
 
 export const competitive = {
-  summary: '1200+ competitive programming problems solved',
+  summary: `${solved.total}+ competitive programming problems solved`,
   solutions: 'https://github.com/Shazzadujaman/XPSC',
   profiles: [
-    { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal__404' },
+    { platform: 'Codeforces', detail: `${solved.codeforces}+ solved`, url: 'https://codeforces.com/profile/Hemal__404' },
     { platform: 'CodeChef', detail: '2-star', url: 'https://www.codechef.com/users/hemal_007' },
     { platform: 'LeetCode', detail: '', url: 'https://leetcode.com/Geek__007' },
   ],

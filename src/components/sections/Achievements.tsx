@@ -1,9 +1,9 @@
-import { achievements, competitive } from '@/lib/data';
+import { achievements, competitive, solved } from '@/lib/data';
 import Section from '@/components/ui/Section';
 
-// One square is 10 problems: 1200 in total, 700 of them on Codeforces.
-const squares = 120;
-const codeforces = 70;
+// One square is 10 problems.
+const squares = solved.total / 10;
+const codeforces = solved.codeforces / 10;
 
 export default function Achievements() {
   return (
@@ -13,8 +13,8 @@ export default function Achievements() {
           <h3 className="text-item font-semibold leading-tight">{competitive.summary}</h3>
           <div
             role="img"
-            aria-label="120 squares, one for every 10 problems. 70 are Codeforces, 50 are other judges."
-            className="mt-5 grid grid-cols-[repeat(20,1fr)] gap-1 sm:grid-cols-[repeat(24,1fr)] sm:gap-1.5"
+            aria-label={`${squares} squares, one for every 10 problems. ${codeforces} are Codeforces, ${squares - codeforces} are other judges.`}
+            className="mt-5 grid grid-cols-[repeat(20,1fr)] gap-1 sm:grid-cols-[repeat(25,1fr)] sm:gap-1.5"
           >
             {Array.from({ length: squares }, (_, index) => (
               <span key={index} className={`aspect-square rounded-xs ${index < codeforces ? 'bg-accent' : 'bg-mint'}`} />

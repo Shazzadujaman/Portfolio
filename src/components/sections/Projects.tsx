@@ -8,14 +8,14 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
   return (
     <article
       id={project.slug}
-      className={`grid scroll-mt-24 overflow-hidden rounded-xl border border-line target:border-accent ${
+      className={`grid scroll-mt-6 overflow-hidden rounded-xl border border-line target:border-accent ${
         wide ? 'md:col-span-2 md:grid-cols-[2fr_3fr]' : 'gap-0 md:row-span-2 md:grid-rows-subgrid'
       }`}
     >
       <div className={`p-5 sm:p-6 ${wide ? 'md:self-center md:p-8' : ''}`}>
         <h3 className={`font-semibold leading-tight ${wide ? 'text-item md:text-title' : 'text-item'}`}>{project.name}</h3>
-        <p className="mt-2">{project.description}</p>
-        <p className="mt-3 text-base text-muted">{project.stack.join(', ')}</p>
+        <p className="mt-2 text-pretty">{project.description}</p>
+        <p className="mt-3 text-base text-pretty text-muted">{project.stack.join(', ')}</p>
         {(project.repo || project.live) && (
           <p className="mt-1 flex flex-wrap gap-x-6">
             {project.live && (
@@ -30,6 +30,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
             )}
           </p>
         )}
+        {project.note && <p className="mt-3 text-base">{project.note}</p>}
       </div>
       <ProjectMedia slug={project.slug} name={project.name} screenshot={findImage(project.slug)} />
     </article>

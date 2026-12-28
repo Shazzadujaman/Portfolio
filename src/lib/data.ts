@@ -96,6 +96,8 @@ export interface Project {
   live?: string;
   /** Public repository of this project only. Never a private one, never the GitHub profile. */
   repo?: string;
+  /** Shown when there is nothing public to link to. */
+  note?: string;
 }
 
 // TODO(Shazzadujaman): add `repo` when a project gets a public repository.
@@ -104,9 +106,9 @@ export const projects: Project[] = [
     slug: 'noruva-ai',
     name: 'Noruva AI',
     description:
-      'A real-time AI assistant you can talk to. I work on its backend: the APIs, the database and the AI features.',
-    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets'],
-    live: 'https://ai.noruvalabs.com',
+      'A real-time AI assistant you can talk to. It helps people during meetings and interviews. I work on its backend: the APIs, the database and the AI features.',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets', 'OpenAI API', 'LangGraph'],
+    live: 'https://ai.noruvalabs.com/en',
   },
   {
     slug: 'torii',
@@ -114,7 +116,7 @@ export const projects: Project[] = [
     description:
       'Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
-    live: 'https://visa.noruvalabs.com',
+    live: 'https://torii-web-gnmw66rqna-as.a.run.app/',
   },
   {
     slug: 'revforge-os',
@@ -122,19 +124,15 @@ export const projects: Project[] = [
     description:
       'Autonomous B2B lead generation and outbound email automation with AI agents. It finds real leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'email automation APIs'],
+    note: 'Private NoruvaLabs project, no public link',
   },
   {
     slug: 'pbaas',
     name: 'PBaaS',
     description:
-      'Personal Branding as a Service. You upload one 2-minute video and get an AI avatar with your cloned voice that makes weekly videos.',
+      'Personal Branding as a Service. You upload one 2\u2011minute video and get an AI avatar with your cloned voice that makes weekly videos.',
     stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
-  },
-  {
-    slug: 'meeting-ai',
-    name: 'Meeting AI Assistant',
-    description: 'My personal project. It gives you AI help during meetings and interviews.',
-    stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
+    note: 'Private NoruvaLabs project, no public link',
   },
 ];
 

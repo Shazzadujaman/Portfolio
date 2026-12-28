@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import MeetingDemo from './MeetingDemo';
 import NoruvaDemo from './NoruvaDemo';
 import PbaasDemo from './PbaasDemo';
 import RevforgeDemo from './RevforgeDemo';
@@ -14,7 +13,6 @@ const demos: Record<string, { Demo: React.ComponentType; bar: string }> = {
   torii: { Demo: ToriiDemo, bar: 'border-line bg-tint' },
   'revforge-os': { Demo: RevforgeDemo, bar: 'border-line bg-tint' },
   pbaas: { Demo: PbaasDemo, bar: 'border-white/20 bg-accent text-white' },
-  'meeting-ai': { Demo: MeetingDemo, bar: 'border-line bg-tint' },
 };
 
 /** The demo under a bar with the project name, or the real screenshot plus the demo once its file exists. */

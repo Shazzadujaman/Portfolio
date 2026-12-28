@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FileText, ArrowRight, Mail, Code, Download } from 'lucide-react';
+import { ArrowRight, Mail, Code, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { personalInfo, typingRoles } from '@/lib/data';
 import Image from 'next/image';
@@ -37,10 +37,10 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-slate-950"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-20 lg:pt-20 px-4 sm:px-6 lg:px-8 bg-slate-950"
     >
       {/* Dynamic Background Mesh Blobs */}
-      <AnimatedBackground className="absolute inset-0 z-0 opacity-40 dark:opacity-40" />
+      <AnimatedBackground className="absolute inset-0 z-0 opacity-40" />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Side: Copywriting */}
@@ -57,7 +57,7 @@ export default function Hero() {
           >
             <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse mr-2.5" />
             <span className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
-              Available for Opportunities
+              {personalInfo.role} at {personalInfo.company}
             </span>
           </motion.div>
 
@@ -65,7 +65,7 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="space-y-2">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
               Hi, I&apos;m{' '}
-              <span className="block mt-1 bg-gradient-to-r from-blue-500 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="block mt-1 pb-2 bg-gradient-to-r from-blue-500 via-blue-400 to-purple-500 bg-clip-text text-transparent">
                 {personalInfo.name}
               </span>
             </h1>
@@ -111,7 +111,7 @@ export default function Hero() {
             <Button
               variant="ghost"
               size="lg"
-              href="/resume.pdf"
+              href={personalInfo.resumeUrl}
               download
               icon={<Download className="w-4 h-4" />}
             >
@@ -169,13 +169,13 @@ export default function Hero() {
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center cursor-pointer z-10"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:flex flex-col items-center cursor-pointer z-10"
       >
         <a href="#about" aria-label="Scroll Down">
           <span className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-2 block">
             Scroll Down
           </span>
-          <div className="w-6 h-10 rounded-full border-2 border-slate-700 flex justify-center p-1.5">
+          <div className="w-6 h-10 mx-auto rounded-full border-2 border-slate-700 flex justify-center p-1.5">
             <span className="w-1.5 h-2 bg-slate-500 rounded-full animate-bounce" />
           </div>
         </a>

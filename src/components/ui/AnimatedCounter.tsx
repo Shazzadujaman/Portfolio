@@ -15,6 +15,8 @@ import { cn } from '@/lib/utils';
 interface AnimatedCounterProps {
   /** Target number to count up to */
   value: number;
+  /** Digits after the decimal point */
+  decimals?: number;
   /** Text appended after the number (e.g. "+" or "%") */
   suffix?: string;
   /** Descriptive label rendered below the number */
@@ -35,26 +37,25 @@ interface AnimatedCounterProps {
  */
 export default function AnimatedCounter({
   value,
+  decimals = 0,
   suffix = '',
   label = '',
   duration = 2,
   className,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true });
 
-  // Motion value drives the raw animated number
-  const motionVal = useMotionValue(0);
-  // Transform the float into a rounded integer string
-  const rounded = useTransform(motionVal, (latest) =>
-    Math.round(latest).toLocaleString()
-  );
+  // Starts at the real number, so the page is correct before anyone scrolls
+  const motionVal = useMotionValue(value);
+  // Transform the float into a rounded string
+  const rounded = useTransform(motionVal, (latest) => latest.toFixed(decimals));
 
   // Kick off the counting animation when the element scrolls into view
   useEffect(() => {
     if (!isInView) return;
 
-    const controls = animate(motionVal, value, {
+    const controls = animate(motionVal, [0, value], {
       duration,
       ease: 'easeOut',
     });

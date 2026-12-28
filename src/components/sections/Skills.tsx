@@ -5,7 +5,7 @@ import { skillCategories } from '@/lib/data';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-import { Code2, Layers, Bot, Wrench, Cloud, Users } from 'lucide-react';
+import { Code2, Layers, Bot, Wrench } from 'lucide-react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 export default function Skills() {
@@ -21,10 +21,6 @@ export default function Skills() {
         return <Bot className="w-6 h-6 text-emerald-400" />;
       case 'Wrench':
         return <Wrench className="w-6 h-6 text-amber-400" />;
-      case 'Cloud':
-        return <Cloud className="w-6 h-6 text-cyan-400" />;
-      case 'Users':
-        return <Users className="w-6 h-6 text-pink-400" />;
       default:
         return <Code2 className="w-6 h-6" />;
     }
@@ -57,8 +53,8 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           badge="Expertise"
-          title="Technical & Professional Skills"
-          subtitle="A comprehensive overview of languages, frameworks, AI tools, and soft skills I use."
+          title="Technical Skills"
+          subtitle="The languages, frameworks and tools I work with."
           align="center"
         />
 
@@ -66,7 +62,7 @@ export default function Skills() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16"
         >
           {skillCategories.map((cat, idx) => (
             <motion.div key={idx} variants={cardVariants}>
@@ -85,11 +81,11 @@ export default function Skills() {
                     <Badge
                       key={skill}
                       variant={
-                        cat.name === 'Languages'
+                        cat.name === 'Backend'
                           ? 'blue'
-                          : cat.name === 'Frameworks'
+                          : cat.name === 'Frontend'
                           ? 'purple'
-                          : cat.name === 'AI & Automation'
+                          : cat.name === 'AI'
                           ? 'green'
                           : 'neutral'
                       }

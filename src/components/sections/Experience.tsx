@@ -16,15 +16,15 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           badge="Career"
-          title="Experience & Involvement"
-          subtitle="My professional contributions, leadership roles, and community engagements."
+          title="Experience & Leadership"
+          subtitle="My job at NoruvaLabs and my roles at Islamic University."
           align="center"
         />
 
-        <div className="relative max-w-3xl mx-auto mt-16">
+        <div className="relative max-w-5xl mx-auto mt-16">
           {/* Vertical timeline center line */}
           <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-transparent transform -translate-x-1/2 hidden sm:block" />
-          <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-transparent sm:hidden" />
+          <div className="absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-transparent transform -translate-x-1/2 sm:hidden" />
 
           {/* Timeline entries */}
           <div className="space-y-12">
@@ -49,7 +49,7 @@ export default function Experience() {
                   </div>
 
                   {/* Spacer or Card Container */}
-                  <div className="w-full sm:w-1/2 px-8 sm:px-12">
+                  <div className="w-full sm:w-1/2 pl-8 sm:px-12">
                     <motion.div
                       initial={{ opacity: 0, x: isEven ? 40 : -40 }}
                       animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -82,7 +82,7 @@ export default function Experience() {
                         </div>
 
                         {/* Bullet points */}
-                        <ul className="space-y-2.5 text-sm text-slate-400 list-disc list-inside">
+                        <ul className="space-y-2.5 text-sm text-slate-400 list-disc pl-4">
                           {exp.description.map((bullet, bIdx) => (
                             <li key={bIdx} className="leading-relaxed pl-1 marker:text-blue-500">
                               <span className="align-top">{bullet}</span>

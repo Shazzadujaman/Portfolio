@@ -191,7 +191,11 @@ export default function Button({
     }
     return (
       <motion.div {...motionConfig} className="inline-block">
-        <Link href={href} className={sharedClasses}>
+        <Link
+          href={href}
+          className={sharedClasses}
+          {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+        >
           {content}
         </Link>
       </motion.div>

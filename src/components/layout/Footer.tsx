@@ -38,7 +38,7 @@ export default function Footer() {
               Shazzad Hemal
             </span>
             <p className="text-sm text-slate-500 max-w-xs">
-              {personalInfo.shortBio}
+              {personalInfo.role} at {personalInfo.company}
             </p>
           </div>
 
@@ -61,8 +61,7 @@ export default function Footer() {
               <a
                 key={social.name}
                 href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(social.url.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                 className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white transition-all duration-200"
                 aria-label={social.name}
               >
@@ -74,7 +73,7 @@ export default function Footer() {
 
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} Shazzadujaman Hemal. All rights reserved.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Shazzadujaman Hemal. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Built with Next.js, Tailwind CSS & <span className="text-red-500">❤️</span>
           </p>

@@ -1,11 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { onlineProfiles } from '@/lib/data';
+import { onlineProfiles, solved } from '@/lib/data';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Card from '@/components/ui/Card';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
-import { Trophy, Star, ShieldAlert, Award, Code, Compass, HelpCircle } from 'lucide-react';
+import { Award, Code, Compass, HelpCircle } from 'lucide-react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 export default function Competitive() {
@@ -28,7 +28,7 @@ export default function Competitive() {
         <SectionHeading
           badge="Problem Solving"
           title="Competitive Programming"
-          subtitle="Tackling complex data structures, algorithms, and logical challenges across multiple platforms."
+          subtitle="Problems I have solved on Codeforces, CodeChef, LeetCode and other judges. I take part in Codeforces Div. 2 and Div. 3 contests."
           align="center"
         />
 
@@ -36,7 +36,7 @@ export default function Competitive() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 max-w-4xl mx-auto">
           <Card className="p-6 text-center" hoverGlow>
             <div className="text-4xl font-extrabold text-white mb-2 tracking-tight">
-              <AnimatedCounter value={1200} suffix="+" />
+              <AnimatedCounter value={solved.total} suffix="+" />
             </div>
             <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
               Total Solved Problems
@@ -44,13 +44,13 @@ export default function Competitive() {
           </Card>
           <Card className="p-6 text-center" hoverGlow>
             <div className="text-4xl font-extrabold text-white mb-2 tracking-tight">
-              <AnimatedCounter value={700} suffix="+" />
+              <AnimatedCounter value={solved.codeforces} suffix="+" />
             </div>
             <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
               Codeforces Solved
             </p>
           </Card>
-          <Card className="p-6 text-center animate-pulse" hoverGlow>
+          <Card className="p-6 text-center" hoverGlow>
             <div className="text-4xl font-extrabold text-amber-500 mb-2 tracking-tight">
               2★ Coder
             </div>
@@ -81,9 +81,6 @@ export default function Competitive() {
                     <p className="text-xs text-slate-500 mt-0.5">{profile.handle}</p>
                   </div>
                 </div>
-                <p className="text-sm text-slate-300 font-medium">
-                  {profile.stats}
-                </p>
                 <div className="mt-5">
                   <a
                     href={profile.url}

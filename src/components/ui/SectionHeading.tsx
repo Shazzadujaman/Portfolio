@@ -101,7 +101,8 @@ export default function SectionHeading({
       <motion.h2
         variants={childVariants}
         className={cn(
-          'text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight',
+          // The bottom padding keeps letters like g and j from being cut off
+          'pb-2 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight',
           // Animated gradient text
           'bg-gradient-to-r from-white via-blue-200 to-purple-400',
           'bg-clip-text text-transparent',

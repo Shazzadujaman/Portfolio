@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { achievements } from '@/lib/data';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Card from '@/components/ui/Card';
-import { Trophy, Medal, Award, Star } from 'lucide-react';
+import { Trophy, Medal, Award } from 'lucide-react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 export default function Achievements() {
@@ -40,7 +40,7 @@ export default function Achievements() {
         <SectionHeading
           badge="Honors"
           title="Awards & Achievements"
-          subtitle="Recognition of my logical thinking and programming contributions in contests and olympiads."
+          subtitle="Results from programming contests and an ICT olympiad."
           align="center"
         />
 

@@ -3,7 +3,6 @@ import About from '@/components/sections/About';
 import Skills from '@/components/sections/Skills';
 import Experience from '@/components/sections/Experience';
 import Projects from '@/components/sections/Projects';
-import AIAutomation from '@/components/sections/AIAutomation';
 import Competitive from '@/components/sections/Competitive';
 import Education from '@/components/sections/Education';
 import Achievements from '@/components/sections/Achievements';
@@ -26,9 +25,6 @@ export default function Home() {
 
       {/* Projects Section */}
       <Projects />
-
-      {/* AI & Automation Section */}
-      <AIAutomation />
 
       {/* Competitive Programming Section */}
       <Competitive />

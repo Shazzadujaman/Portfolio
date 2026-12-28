@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import BankDemo from './BankDemo';
 import MeetingDemo from './MeetingDemo';
 import NoruvaDemo from './NoruvaDemo';
 import PbaasDemo from './PbaasDemo';
@@ -15,7 +14,6 @@ const demos: Record<string, React.ComponentType> = {
   'revforge-os': RevforgeDemo,
   pbaas: PbaasDemo,
   'meeting-ai': MeetingDemo,
-  'bank-system': BankDemo,
 };
 
 /** The demo, plus the real screenshot once its file exists in public/projects. */

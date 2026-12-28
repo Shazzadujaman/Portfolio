@@ -68,7 +68,7 @@ export default function Navbar({ resumeUrl }: { resumeUrl: string | null }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="flex min-h-11 items-center hover:text-accent md:min-h-16"
+                  className="flex min-h-11 items-center border-b-2 border-transparent transition-colors hover:text-accent md:min-h-16"
                 >
                   Resume
                 </a>

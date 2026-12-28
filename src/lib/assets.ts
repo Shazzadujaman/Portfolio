@@ -10,9 +10,7 @@ export function findImage(name: string): string | null {
   return type ? `/${name}.${type}` : null;
 }
 
-// TODO(Shazzadujaman): add public/shazzadujaman-resume.pdf. Until then the Resume link
-// shows only in the local preview and goes nowhere, so visitors never get a dead link.
 const resumeFile = 'shazzadujaman-resume.pdf';
-const missingResume = process.env.NODE_ENV === 'development' ? '#TODO-add-resume-pdf' : null;
 
-export const resumeUrl = existsSync(path.join(publicDir, resumeFile)) ? `/${resumeFile}` : missingResume;
+/** URL of the resume, or null if the file is missing, which hides the Resume links. */
+export const resumeUrl = existsSync(path.join(publicDir, resumeFile)) ? `/${resumeFile}` : null;

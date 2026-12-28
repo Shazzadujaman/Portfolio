@@ -13,7 +13,7 @@ export default function Competitive() {
           <p className="md:text-xl">{competitive.summary}</p>
           <div
             role="img"
-            aria-label="120 squares, one for every 10 problems. 70 are Codeforces, 50 are CodeChef and LeetCode."
+            aria-label="120 squares, one for every 10 problems. 70 are Codeforces, 50 are other judges."
             className="mt-5 grid grid-cols-[repeat(20,1fr)] gap-1 sm:grid-cols-[repeat(24,1fr)] sm:gap-1.5"
           >
             {Array.from({ length: squares }, (_, index) => (
@@ -25,7 +25,7 @@ export default function Competitive() {
               <span aria-hidden="true" className="size-3 rounded-xs bg-accent" /> Codeforces
             </span>
             <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="size-3 rounded-xs bg-mint" /> CodeChef and LeetCode
+              <span aria-hidden="true" className="size-3 rounded-xs bg-mint" /> Other judges
             </span>
             <span>One square is 10 problems</span>
           </p>

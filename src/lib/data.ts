@@ -136,15 +136,6 @@ export const projects: Project[] = [
     stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
     alsoUses: ['Python', 'RAG', 'React'],
   },
-  {
-    slug: 'bank-system',
-    name: 'Bank Management System',
-    description:
-      'An earlier project of mine: web banking with deposits, transfers, loan requests and email OTP. Admins can approve or reject loans and freeze accounts.',
-    stack: ['Django', 'PostgreSQL', 'REST API'],
-    alsoUses: ['Python', 'REST APIs'],
-    repo: 'https://github.com/Shazzadujaman/Bank_management_system',
-  },
 ];
 
 export const skills = [
@@ -155,12 +146,12 @@ export const skills = [
 ];
 
 export const competitive = {
-  summary: '1200+ problems solved across Codeforces, CodeChef and LeetCode.',
+  summary: '1200+ problems solved across all online judges combined.',
   solutions: 'https://github.com/Shazzadujaman/XPSC',
   profiles: [
-    { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal_404' },
+    { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal__404' },
     { platform: 'CodeChef', detail: '2-star', url: 'https://www.codechef.com/users/hemal_007' },
-    { platform: 'LeetCode', detail: '', url: 'https://leetcode.com/Geek_007' },
+    { platform: 'LeetCode', detail: '', url: 'https://leetcode.com/Geek__007' },
   ],
 };
 
@@ -180,7 +171,7 @@ export const leadership: Job[] = [
     points: [],
   },
   {
-    role: 'General Member',
+    role: 'Batch Coordinator',
     organization: 'Competitive Programmers Union (CPU)',
     place: 'Islamic University, Kushtia',
     period: '2022 – Present',

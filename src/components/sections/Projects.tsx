@@ -36,6 +36,9 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
   );
 }
 
+/** The first card is wide. So is the last one, but only when it would otherwise sit alone in its row. */
+const isWide = (index: number) => index === 0 || (projects.length % 2 === 0 && index === projects.length - 1);
+
 export default function Projects() {
   return (
     <Section
@@ -46,7 +49,7 @@ export default function Projects() {
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} wide={index === 0 || index === projects.length - 1} />
+          <ProjectCard key={project.slug} project={project} wide={isWide(index)} />
         ))}
       </div>
     </Section>

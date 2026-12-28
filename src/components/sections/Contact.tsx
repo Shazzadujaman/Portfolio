@@ -1,36 +1,34 @@
 import { person } from '@/lib/data';
-import Section from '@/components/ui/Section';
+import CopyButton from '@/components/ui/CopyButton';
 
 export default function Contact() {
-  const rows = [
-    { label: 'Email', text: person.email, href: `mailto:${person.email}` },
-    { label: 'LinkedIn', text: 'shazzadujaman-hemal', href: person.linkedin },
-    { label: 'GitHub', text: 'Shazzadujaman', href: person.github },
-  ];
-
   return (
-    <Section id="contact" title="Contact">
-      {/* Pulled up so the first 44px row lines up with the heading. */}
-      <dl className="-mt-2">
-        {rows.map(({ label, text, href }) => (
-          <div key={label} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-4 sm:grid-cols-[7.5rem_1fr] sm:gap-x-6">
-            <dt className="text-muted">{label}</dt>
-            <dd className="min-w-0">
-              <a
-                href={href}
-                className="link break-all"
-                {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-              >
-                {text}
-              </a>
-            </dd>
-          </div>
-        ))}
-        <div className="grid min-h-11 grid-cols-[5.5rem_1fr] items-center gap-x-4 sm:grid-cols-[7.5rem_1fr] sm:gap-x-6">
-          <dt className="text-muted">Location</dt>
-          <dd>{person.location}</dd>
+    <section id="contact" aria-labelledby="contact-title" className="on-dark bg-forest py-14 text-white md:py-20">
+      <div className="mx-auto max-w-page px-5 md:px-8">
+        <h2 id="contact-title" className="text-title font-semibold leading-tight">
+          Contact
+        </h2>
+        <a
+          href={`mailto:${person.email}`}
+          className="mt-4 block w-fit py-2 text-[1.4375rem] font-semibold leading-tight tracking-tight underline decoration-white/40 decoration-2 underline-offset-8 transition-colors hover:decoration-amber sm:text-4xl lg:text-6xl"
+        >
+          {person.email}
+        </a>
+        <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <CopyButton
+            text={person.email}
+            label="Copy email"
+            className="button border-white bg-white text-forest hover:border-amber hover:bg-amber hover:text-ink"
+          />
+          <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center underline underline-offset-4 hover:text-amber">
+            LinkedIn
+          </a>
+          <a href={person.github} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center underline underline-offset-4 hover:text-amber">
+            GitHub
+          </a>
+          <p className="text-mint">{person.location}</p>
         </div>
-      </dl>
-    </Section>
+      </div>
+    </section>
   );
 }

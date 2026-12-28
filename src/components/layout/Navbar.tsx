@@ -1,12 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { navLinks, person } from '@/lib/data';
 
 export default function Navbar({ resumeUrl }: { resumeUrl: string | null }) {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState('');
   const close = () => setOpen(false);
+
+  // Marks the section crossing the upper part of the screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          setCurrent((previous) => (isIntersecting ? target.id : previous === target.id ? '' : previous));
+        }
+      },
+      { rootMargin: '-25% 0px -70% 0px' },
+    );
+    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header
@@ -36,7 +51,12 @@ export default function Navbar({ resumeUrl }: { resumeUrl: string | null }) {
           <ul className="flex flex-col md:flex-row md:gap-7">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} onClick={close} className="flex min-h-11 items-center hover:text-accent">
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={link.href === `/#${current}` ? 'location' : undefined}
+                  className="flex min-h-11 items-center border-b-2 border-transparent transition-colors hover:text-accent aria-[current]:font-medium aria-[current]:text-accent md:min-h-16 md:aria-[current]:border-accent"
+                >
                   {link.name}
                 </Link>
               </li>
@@ -48,7 +68,7 @@ export default function Navbar({ resumeUrl }: { resumeUrl: string | null }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="flex min-h-11 items-center hover:text-accent"
+                  className="flex min-h-11 items-center hover:text-accent md:min-h-16"
                 >
                   Resume
                 </a>

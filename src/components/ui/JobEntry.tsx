@@ -12,9 +12,14 @@ export default function JobEntry({ job, small = false }: { job: Job; small?: boo
       </p>
       {job.summary && <p className={`max-w-prose ${small ? 'mt-1' : 'mt-3'}`}>{job.summary}</p>}
       {job.points.length > 0 && (
-        <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 marker:text-muted">
-          {job.points.map((point) => (
-            <li key={point}>{point}</li>
+        <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {job.points.map(({ project, name, text }) => (
+            <li key={project}>
+              <a href={`#${project}`} className="link font-semibold">
+                {name}
+              </a>
+              <p>{text}</p>
+            </li>
           ))}
         </ul>
       )}

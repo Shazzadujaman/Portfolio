@@ -1,41 +1,19 @@
-import Image from 'next/image';
 import { projects, type Project } from '@/lib/data';
 import { findImage } from '@/lib/assets';
+import ProjectMedia from '@/components/demos/ProjectMedia';
 import Section from '@/components/ui/Section';
 
-function Screenshot({ project }: { project: Project }) {
-  const src = findImage(`projects/${project.slug}`);
-
-  if (!src) {
-    return (
-      <div
-        aria-hidden="true"
-        className="flex aspect-video items-end border-b border-line bg-tint p-5 text-[1.75rem] font-semibold leading-tight text-accent sm:p-6 lg:text-4xl"
-      >
-        {project.name}
-      </div>
-    );
-  }
-
+/** Wide cards put the demo beside the text. The rest sit two to a row, sharing row heights so they line up. */
+function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
   return (
-    <div className="relative aspect-video border-b border-line bg-tint">
-      <Image
-        src={src}
-        alt={`Screenshot of ${project.name}`}
-        fill
-        sizes="(max-width: 768px) 100vw, 540px"
-        className="object-cover object-top"
-      />
-    </div>
-  );
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-line transition-shadow duration-200 hover:shadow-md">
-      <Screenshot project={project} />
-      <div className="flex grow flex-col p-5 sm:p-6">
-        <h3 className="text-item font-semibold leading-snug">{project.name}</h3>
+    <article
+      id={project.slug}
+      className={`grid scroll-mt-24 overflow-hidden rounded-xl border border-line target:border-accent ${
+        wide ? 'md:col-span-2 md:grid-cols-[2fr_3fr]' : 'gap-0 md:row-span-2 md:grid-rows-subgrid'
+      }`}
+    >
+      <div className={`p-5 sm:p-6 ${wide ? 'md:self-center md:p-8' : ''}`}>
+        <h3 className={`font-semibold leading-tight ${wide ? 'text-item md:text-title' : 'text-item'}`}>{project.name}</h3>
         <p className="mt-2">{project.description}</p>
         <p className="mt-3 text-base text-muted">{project.stack.join(', ')}</p>
         {(project.repo || project.live) && (
@@ -53,16 +31,22 @@ function ProjectCard({ project }: { project: Project }) {
           </p>
         )}
       </div>
+      <ProjectMedia slug={project.slug} name={project.name} screenshot={findImage(`projects/${project.slug}`)} />
     </article>
   );
 }
 
 export default function Projects() {
   return (
-    <Section id="projects" title="Projects" stacked>
-      <div className="grid gap-6 md:grid-cols-2 md:gap-7">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+    <Section
+      id="projects"
+      title="Projects"
+      intro="Each one has a small demo you can use. They are simplified versions I made for this page, with sample data."
+      stacked
+    >
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} wide={index === 0 || index === projects.length - 1} />
         ))}
       </div>
     </Section>

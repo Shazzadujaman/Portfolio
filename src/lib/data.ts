@@ -35,13 +35,20 @@ export const about = [
   'I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications. Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra-University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
 ];
 
+export interface Point {
+  /** Slug of the matching project, so the name links to its card. */
+  project: string;
+  name: string;
+  text: string;
+}
+
 export interface Job {
   role: string;
   organization: string;
   place: string;
   period: string;
   summary: string;
-  points: string[];
+  points: Point[];
 }
 
 export const experience: Job[] = [
@@ -52,10 +59,26 @@ export const experience: Job[] = [
     period: 'June 2026 – Present',
     summary: 'I work mainly with Python, FastAPI, PostgreSQL and SQLAlchemy, plus Next.js on the frontend.',
     points: [
-      'Noruva AI: I work on the backend, including REST APIs, database integration and the AI features behind a real-time assistant you can talk to.',
-      'Torii: I work on the backend and AI parts, including document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.',
-      'REVFORGE OS: I built the lead engine, including finding published business emails, the email verification gate and the sending pipeline.',
-      'PBaaS: I’m building this now. One short video becomes an AI avatar that makes weekly videos.',
+      {
+        project: 'noruva-ai',
+        name: 'Noruva AI',
+        text: 'I work on the backend, including REST APIs, database integration and the AI features behind a real-time assistant you can talk to.',
+      },
+      {
+        project: 'torii',
+        name: 'Torii',
+        text: 'I work on the backend and AI parts, including document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.',
+      },
+      {
+        project: 'revforge-os',
+        name: 'REVFORGE OS',
+        text: 'I built the lead engine, including finding published business emails, the email verification gate and the sending pipeline.',
+      },
+      {
+        project: 'pbaas',
+        name: 'PBaaS',
+        text: 'I’m building this now. One short video becomes an AI avatar that makes weekly videos.',
+      },
     ],
   },
 ];
@@ -65,6 +88,8 @@ export interface Project {
   name: string;
   description: string;
   stack: string[];
+  /** Skills the stack implies, such as Python for FastAPI. Used by the skills section. */
+  alsoUses?: string[];
   /** Real repository only, never the GitHub profile. */
   repo?: string;
   live?: string;
@@ -78,6 +103,7 @@ export const projects: Project[] = [
     description:
       'A real-time AI assistant you can talk to. I work on its backend: the APIs, the database and the AI features.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets'],
+    alsoUses: ['Python', 'REST APIs', 'React'],
   },
   {
     slug: 'torii',
@@ -85,6 +111,7 @@ export const projects: Project[] = [
     description:
       'Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
+    alsoUses: ['Python', 'React'],
   },
   {
     slug: 'revforge-os',
@@ -92,6 +119,7 @@ export const projects: Project[] = [
     description:
       'Autonomous B2B lead generation and outbound email automation with AI agents. It finds real leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'email automation APIs'],
+    alsoUses: ['React'],
   },
   {
     slug: 'pbaas',
@@ -99,12 +127,14 @@ export const projects: Project[] = [
     description:
       'Personal Branding as a Service. You upload one 2-minute video and get an AI avatar with your cloned voice that makes weekly videos.',
     stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
+    alsoUses: ['React'],
   },
   {
     slug: 'meeting-ai',
     name: 'Meeting AI Assistant',
     description: 'My personal project. It gives you AI help during meetings and interviews.',
     stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
+    alsoUses: ['Python', 'RAG', 'React'],
   },
   {
     slug: 'bank-system',
@@ -112,6 +142,7 @@ export const projects: Project[] = [
     description:
       'An earlier project of mine: web banking with deposits, transfers, loan requests and email OTP. Admins can approve or reject loans and freeze accounts.',
     stack: ['Django', 'PostgreSQL', 'REST API'],
+    alsoUses: ['Python', 'REST APIs'],
     repo: 'https://github.com/Shazzadujaman/Bank_management_system',
   },
 ];

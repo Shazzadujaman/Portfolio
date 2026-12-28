@@ -1,477 +1,174 @@
-// =============================================================================
-// Portfolio Data — Single source of truth for all content
-// Extracted from Shazzadujaman Hemal's resume
-// =============================================================================
+// All site content lives in this file.
+//
+// Images and the resume are picked up by filename at build time. Drop a file in
+// place, rebuild, and it appears. Nothing here needs to change.
+//   public/images/profile.jpg      hero photo
+//   public/projects/<slug>.png     project screenshot (16:9, at least 1600px wide)
+//   public/resume.pdf              resume links in the header, hero and contact
 
-export interface Project {
-  title: string;
-  description: string;
-  longDescription: string;
-  techStack: string[];
-  github?: string;
-  liveDemo?: string;
-  features: string[];
-  category: "software" | "ai" | "automation";
-  featured: boolean;
-}
+export const siteUrl = 'https://shazzadujaman-portfolio.netlify.app';
 
-export interface Experience {
-  role: string;
-  organization: string;
-  location: string;
-  period: string;
-  description: string[];
-  technologies?: string[];
-}
-
-export interface Education {
-  institution: string;
-  location: string;
-  degree: string;
-  period: string;
-  details: string[];
-}
-
-export interface Achievement {
-  title: string;
-  event: string;
-  description: string;
-  icon: "trophy" | "medal" | "award" | "star";
-}
-
-export interface SkillCategory {
-  name: string;
-  icon: string;
-  skills: string[];
-}
-
-export interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  quote: string;
-  avatar: string;
-  isPlaceholder: boolean;
-}
-
-export interface OnlineProfile {
-  platform: string;
-  handle: string;
-  url: string;
-  stats: string;
-  icon: string;
-}
-
-export interface SocialLink {
-  name: string;
-  url: string;
-  icon: string;
-}
-
-// =============================================================================
-// Personal Info
-// =============================================================================
-
-export const personalInfo = {
-  name: "Shazzadujaman Hemal",
-  firstName: "Shazzad",
-  lastName: "Hemal",
-  title: "Software Engineer",
-  subtitle: "AI Automation Engineer & Problem Solver",
-  email: "shazzadujaman@gmail.com",
-  phone: "+8801824774705",
-  location: "Noakhali, Bangladesh",
-  github: "https://github.com/Shazzadujaman",
-  linkedin: "https://www.linkedin.com/in/shazzadujamn-hemal-b75266230/",
-  codeforces: "https://codeforces.com/profile/Hemal_404",
-  codechef: "https://www.codechef.com/users/hemal_007",
-  leetcode: "https://leetcode.com/Geek_007",
-  resumeUrl: "/resume.pdf",
-  profileImage: "/images/WhatsApp Image 2026-07-18 at 1.12.05 PM.jpeg",
-  bio: `I'm a passionate Software Engineer and AI Automation enthusiast from Bangladesh, currently pursuing a BSc in Computer Science & Engineering at Islamic University. I specialize in building modern web applications with Django & Python, crafting intelligent automation workflows, and solving complex algorithmic challenges.`,
-  shortBio: `Building modern software systems and AI-powered automation solutions. 1200+ competitive programming problems solved across multiple platforms.`,
+export const person = {
+  name: 'Shazzadujaman Hemal',
+  role: 'Junior Software Engineer',
+  company: 'NoruvaLabs',
+  location: 'Kushtia, Bangladesh',
+  email: 'shazzadjaman@gmail.com',
+  github: 'https://github.com/Shazzadujaman',
+  linkedin: 'https://www.linkedin.com/in/shazzadujaman-hemal-b75266230',
 };
 
-// =============================================================================
-// Roles for typing animation
-// =============================================================================
+export const hero = {
+  headline: 'I build backend APIs and AI features.',
+  intro:
+    'Shazzadujaman Hemal, Junior Software Engineer at NoruvaLabs. Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.',
+};
 
-export const typingRoles = [
-  "Software Engineer",
-  "AI Automation Engineer",
-  "Django & Python Developer",
-  "Competitive Programmer",
-  "Problem Solver",
-  "Full Stack Developer",
+// Shown under the hero.
+export const proof = [
+  'At NoruvaLabs since June 2026',
+  '1200+ problems solved',
+  'BSc CSE, Islamic University (2027)',
 ];
 
-// =============================================================================
-// Navigation Links
-// =============================================================================
-
-export const navLinks = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Contact", href: "#contact" },
+export const about = [
+  'I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications. Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
 ];
 
-// =============================================================================
-// Stats
-// =============================================================================
+export interface Job {
+  role: string;
+  organization: string;
+  place: string;
+  period: string;
+  summary: string;
+  points: string[];
+}
 
-export const stats = [
-  { label: "Problems Solved", value: 1200, suffix: "+" },
-  { label: "CF Problems", value: 700, suffix: "+" },
-  { label: "Projects Built", value: 10, suffix: "+" },
-  { label: "Years Coding", value: 4, suffix: "+" },
-];
-
-// =============================================================================
-// Skills
-// =============================================================================
-
-export const skillCategories: SkillCategory[] = [
+export const experience: Job[] = [
   {
-    name: "Languages",
-    icon: "Code2",
-    skills: ["Python", "C", "C++", "JavaScript", "SQL", "HTML/CSS"],
-  },
-  {
-    name: "Frameworks",
-    icon: "Layers",
-    skills: ["Django", "FastAPI", "Next.js", "React", "Node.js", "Tailwind CSS"],
-  },
-  {
-    name: "AI & Automation",
-    icon: "Bot",
-    skills: ["OpenAI API", "LangGraph", "RAG", "n8n", "LLM Integration", "Prompt Engineering"],
-  },
-  {
-    name: "Tools & DevOps",
-    icon: "Wrench",
-    skills: ["Git", "Docker", "Linux", "PostgreSQL", "SQLite", "VS Code"],
-  },
-  {
-    name: "Cloud & Data",
-    icon: "Cloud",
-    skills: ["REST API", "Redis", "OpenSearch", "Email SMTP", "Deployment", "CI/CD"],
-  },
-  {
-    name: "Soft Skills",
-    icon: "Users",
-    skills: ["Leadership", "Event Management", "Teamwork", "Critical Thinking", "Collaboration", "Communication"],
-  },
-];
-
-// =============================================================================
-// Experience
-// =============================================================================
-
-export const experiences: Experience[] = [
-  {
-    role: "Joint Organizing Secretary",
-    organization: "Science Club, Islamic University",
-    location: "Kushtia, Bangladesh",
-    period: "2024 — Present",
-    description: [
-      "Organized and led major events including the 1st National Science Fest and the Intra-University Programming Contest, coordinating logistics for hundreds of participants.",
-      "Collaborated with faculty and student teams to plan, promote, and execute workshops and seminars across disciplines.",
-      "Managed all event communication, scheduling, and post-event reporting to club executive committee.",
+    role: 'Junior Software Engineer',
+    organization: 'NoruvaLabs',
+    place: 'Remote',
+    period: 'June 2026 – Present',
+    summary: 'I work mainly with Python, FastAPI, PostgreSQL and SQLAlchemy, plus Next.js on the frontend.',
+    points: [
+      'Noruva AI: I work on the backend, including REST APIs, database integration and the AI features behind the real-time assistant.',
+      'Torii: I work on the backend and AI parts, including document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.',
+      'REVFORGE OS: I built the lead engine, which finds published business emails, verifies them, and passes only verified addresses to the sending pipeline I also built.',
+      'PBaaS: I’m building this now. It turns one uploaded video into AI avatar videos for social media.',
     ],
-    technologies: ["Event Management", "Leadership", "Communication"],
-  },
-  {
-    role: "General Member",
-    organization: "Competitive Programmers Union (CPU)",
-    location: "Islamic University",
-    period: "2022 — Present",
-    description: [
-      "Regularly participate in competitive programming contests at university and national level.",
-      "Collaborate with fellow members on algorithmic problem-solving and contest preparation sessions.",
-    ],
-    technologies: ["C++", "Python", "Algorithms", "Data Structures"],
   },
 ];
 
-// =============================================================================
-// Projects
-// =============================================================================
+export interface Project {
+  slug: string;
+  name: string;
+  description: string;
+  stack: string[];
+  /** Real repository only, never the GitHub profile. */
+  repo?: string;
+  live?: string;
+}
 
+// TODO(Shazzadujaman): add `repo` or `live` where a public link exists.
 export const projects: Project[] = [
   {
-    title: "Bank Management System",
+    slug: 'noruva-ai',
+    name: 'Noruva AI',
     description:
-      "A full-featured web-based banking platform supporting deposits, withdrawals, money transfers, loan requests, and live currency conversion.",
-    longDescription:
-      "Built Shakpara Bank PLC — a comprehensive banking platform with email OTP verification, secure authentication, admin dashboard for managing users, approving/rejecting loans, and freezing accounts. Integrated live exchange rate API for currency conversion with Django ORM and PostgreSQL for reliable transaction management.",
-    techStack: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "JavaScript", "HTML5", "REST API", "Email SMTP"],
-    github: "https://github.com/Shazzadujaman/Bank_management_system",
-    features: [
-      "Deposit, withdrawal & money transfer",
-      "Loan request & approval system",
-      "Email OTP verification",
-      "Admin dashboard",
-      "Live currency conversion",
-      "Secure authentication",
-    ],
-    category: "software",
-    featured: true,
+      'Asking an AI for help usually means stopping to type. Noruva AI listens instead, and answers in real time.',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets'],
   },
   {
-    title: "Blog Website",
+    slug: 'torii',
+    name: 'Torii',
     description:
-      "A full-stack blog platform with complete CRUD functionality — users can create, read, update, and delete posts, organized by authors and categories.",
-    longDescription:
-      "Developed a Django-based blog with role-based access control, ensuring only authenticated authors can manage their own content. Structured into dedicated Django apps (posts, author, categories) with SQLite database and HTML-templated frontend.",
-    techStack: ["Python", "Django", "SQLite", "HTML", "CSS"],
-    github: "https://github.com/Shazzadujaman/Blog-project-CURD-authentication",
-    features: [
-      "Full CRUD operations",
-      "User authentication (register, login, logout)",
-      "Role-based access control",
-      "Category-based organization",
-      "Author profiles",
-      "Responsive design",
-    ],
-    category: "software",
-    featured: true,
+      'Immigration applications involve a lot of documents, eligibility rules and forms. Torii processes the documents, gives eligibility guidance and prepares the forms automatically.',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
   },
   {
-    // {PLACEHOLDER} - Replace with real AI project
-    title: "Interview AI Assistant",
+    slug: 'pbaas',
+    name: 'PBaaS',
     description:
-      "An AI-powered interview preparation assistant that generates personalized questions, provides feedback, and tracks progress using LLMs and RAG.",
-    longDescription:
-      "Built an intelligent interview preparation tool leveraging OpenAI API and RAG architecture to generate context-aware interview questions based on job descriptions and resumes. Features real-time feedback, progress tracking, and personalized learning paths.",
-    techStack: ["Python", "FastAPI", "OpenAI API", "LangGraph", "RAG", "Next.js", "PostgreSQL"],
-    github: "https://github.com/Shazzadujaman",
-    features: [
-      "AI-generated interview questions",
-      "Real-time answer feedback",
-      "RAG-based knowledge retrieval",
-      "Progress tracking dashboard",
-      "Multi-domain support",
-      "Personalized learning paths",
-    ],
-    category: "ai",
-    featured: true,
+      'Personal Branding as a Service, for people who want to post video without filming every time. You upload one video and get AI avatar videos for social media.',
+    stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion'],
   },
   {
-    // {PLACEHOLDER} - Replace with real automation project
-    title: "AI Workflow Automation Engine",
+    slug: 'meeting-ai-assistant',
+    name: 'Meeting AI Assistant',
     description:
-      "An intelligent workflow automation system using n8n and LangGraph to orchestrate complex business processes with AI agents.",
-    longDescription:
-      "Designed and built an automation engine that combines n8n workflows with LangGraph-powered AI agents to automate repetitive business processes. Features include email processing, data extraction, report generation, and intelligent routing.",
-    techStack: ["Python", "n8n", "LangGraph", "FastAPI", "OpenAI API", "Docker", "Redis"],
-    github: "https://github.com/Shazzadujaman",
-    features: [
-      "Multi-agent orchestration",
-      "Email automation & processing",
-      "Intelligent data extraction",
-      "Automated report generation",
-      "Custom workflow builder",
-      "Real-time monitoring dashboard",
-    ],
-    category: "automation",
-    featured: true,
+      'An assistant that helps you prepare for a specific meeting. It writes personalized questions, gives feedback in real time and uses RAG to find relevant context.',
+    stack: ['FastAPI', 'OpenAI API', 'LangGraph', 'Next.js', 'PostgreSQL'],
+  },
+  {
+    slug: 'bank-management-system',
+    name: 'Bank Management System',
+    description:
+      'A web banking system with deposits, transfers, loan requests and email OTP. Admins can approve or reject loans and freeze accounts.',
+    stack: ['Django', 'PostgreSQL', 'REST API'],
+    repo: 'https://github.com/Shazzadujaman/Bank_management_system',
+  },
+  {
+    slug: 'revforge-os',
+    name: 'REVFORGE OS',
+    description:
+      'Autonomous B2B lead generation and outbound email automation with AI agents. It finds leads on companies’ own websites, verifies their emails and sends outreach only to verified addresses.',
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'email automation APIs'],
   },
 ];
 
-// =============================================================================
-// Education
-// =============================================================================
+export const skills = [
+  { group: 'Backend', items: ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'SQLAlchemy', 'Prisma', 'Redis', 'WebSockets', 'REST APIs'] },
+  { group: 'Frontend', items: ['Next.js', 'React', 'TypeScript'] },
+  { group: 'AI', items: ['OpenAI API', 'LangGraph', 'RAG', 'n8n'] },
+  { group: 'Tools', items: ['Git', 'Docker', 'Linux'] },
+];
 
-export const education: Education[] = [
+export const competitive = {
+  summary: '1200+ problems solved across Codeforces, CodeChef and LeetCode.',
+  solutions: 'https://github.com/Shazzadujaman/XPSC',
+  profiles: [
+    { platform: 'Codeforces', detail: '700+ solved', url: 'https://codeforces.com/profile/Hemal_404' },
+    { platform: 'CodeChef', detail: '2 star', url: 'https://www.codechef.com/users/hemal_007' },
+    { platform: 'LeetCode', detail: '', url: 'https://leetcode.com/Geek_007' },
+  ],
+};
+
+export const achievements = [
+  { result: '1st Runners Up', event: 'ICT Olympiad, NSTU' },
+  { result: 'Champion team', event: 'Intra University Programming Contest' },
+  { result: '2nd Runner Up', event: 'CPU Programming Contest' },
+];
+
+export const leadership: Job[] = [
   {
-    institution: "Islamic University",
-    location: "Kushtia, Bangladesh",
-    degree: "BSc in Computer Science & Engineering",
-    period: "2021 — Present",
-    details: [
-      "Major: Computer Science and Engineering",
-      "Coursework: Data Structures & Algorithms, OOP, Operating Systems, Database Management, Computer Networks",
-      "Active participant in national and university-level programming contests",
-    ],
+    role: 'Joint Organizing Secretary',
+    organization: 'IU Science Club',
+    place: 'Islamic University, Kushtia',
+    period: '2024 – Present',
+    summary: 'Organized the 1st National Science Fest and the Intra University Programming Contest.',
+    points: [],
   },
   {
-    institution: "Noakhali Government College",
-    location: "Noakhali, Bangladesh",
-    degree: "Higher Secondary Certificate (H.S.C) — Science",
-    period: "2018 — 2020",
-    details: ["Science Group", "Strong foundation in Mathematics and Physics"],
+    role: 'General Member',
+    organization: 'Competitive Programmers Union (CPU)',
+    place: 'Islamic University, Kushtia',
+    period: '2022 – Present',
+    summary: '',
+    points: [],
   },
 ];
 
-// =============================================================================
-// Achievements
-// =============================================================================
+export const education = {
+  degree: 'BSc in Computer Science and Engineering',
+  school: 'Islamic University, Kushtia',
+  graduation: 'Expected graduation 2027',
+  cgpa: 'CGPA 3.42',
+};
 
-export const achievements: Achievement[] = [
-  {
-    title: "1st Runners-Up",
-    event: "ICT Olympiad, NSTU",
-    description: "Secured 1st Runners-Up position at the ICT Olympiad organized by Noakhali Science and Technology University.",
-    icon: "trophy",
-  },
-  {
-    title: "Champion Team Member",
-    event: "Intra-University Programming Contest",
-    description: "Won the championship at the Intra-University Programming Contest organized by IT Club, Islamic University.",
-    icon: "trophy",
-  },
-  {
-    title: "2nd Runner-Up",
-    event: "CPU Programming Contest",
-    description: "Achieved 2nd Runner-Up in the Programming Contest organized by Competitive Programmers Union (CPU).",
-    icon: "medal",
-  },
-];
-
-// =============================================================================
-// Online Profiles (Competitive Programming)
-// =============================================================================
-
-export const onlineProfiles: OnlineProfile[] = [
-  {
-    platform: "Codeforces",
-    handle: "Hemal_404",
-    url: "https://codeforces.com/profile/Hemal_404",
-    stats: "700+ problems solved • Div. 2 & 3 active",
-    icon: "Code",
-  },
-  {
-    platform: "CodeChef",
-    handle: "hemal_007",
-    url: "https://www.codechef.com/users/hemal_007",
-    stats: "2★ rated coder",
-    icon: "ChefHat",
-  },
-  {
-    platform: "LeetCode",
-    handle: "Geek_007",
-    url: "https://leetcode.com/Geek_007",
-    stats: "Consistent solver across difficulties",
-    icon: "Terminal",
-  },
-];
-
-// =============================================================================
-// Certifications {PLACEHOLDER}
-// =============================================================================
-
-export const certifications = [
-  {
-    title: "Python for Data Science",
-    issuer: "Coursera",
-    date: "2024",
-    url: "#",
-    isPlaceholder: true,
-  },
-  {
-    title: "Django Web Framework",
-    issuer: "Meta",
-    date: "2024",
-    url: "#",
-    isPlaceholder: true,
-  },
-  {
-    title: "Machine Learning Specialization",
-    issuer: "Stanford Online",
-    date: "2024",
-    url: "#",
-    isPlaceholder: true,
-  },
-];
-
-// =============================================================================
-// Testimonials {PLACEHOLDER}
-// =============================================================================
-
-export const testimonials: Testimonial[] = [
-  {
-    name: "Professor Ahmed",
-    role: "Faculty Advisor",
-    company: "Islamic University",
-    quote:
-      "Shazzad is one of the most dedicated students I've worked with. His passion for competitive programming and software engineering is truly remarkable.",
-    avatar: "PA",
-    isPlaceholder: true,
-  },
-  {
-    name: "Team Lead",
-    role: "Senior Developer",
-    company: "Tech Company",
-    quote:
-      "Working with Shazzad was a great experience. His problem-solving skills and attention to detail make him an exceptional engineer.",
-    avatar: "TL",
-    isPlaceholder: true,
-  },
-  {
-    name: "Contest Partner",
-    role: "Fellow Programmer",
-    company: "CPU",
-    quote:
-      "Shazzad's algorithmic thinking and ability to break down complex problems is outstanding. A great teammate in programming contests.",
-    avatar: "CP",
-    isPlaceholder: true,
-  },
-];
-
-// =============================================================================
-// Social Links
-// =============================================================================
-
-export const socialLinks: SocialLink[] = [
-  { name: "GitHub", url: "https://github.com/Shazzadujaman", icon: "Github" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/shazzadujamn-hemal-b75266230/", icon: "Linkedin" },
-  { name: "Email", url: "mailto:shazzadujaman@gmail.com", icon: "Mail" },
-  { name: "Codeforces", url: "https://codeforces.com/profile/Hemal_404", icon: "Code" },
-];
-
-// =============================================================================
-// AI Automation Section Data
-// =============================================================================
-
-export const aiCapabilities = [
-  {
-    title: "AI Agents",
-    description: "Building intelligent autonomous agents that can reason, plan, and execute complex tasks using LLMs and tool-calling architectures.",
-    icon: "Bot",
-    technologies: ["LangGraph", "OpenAI API", "Tool Calling"],
-  },
-  {
-    title: "Workflow Automation",
-    description: "Designing end-to-end automation pipelines that eliminate manual processes and boost productivity using visual workflow tools.",
-    icon: "Workflow",
-    technologies: ["n8n", "Zapier", "Custom Pipelines"],
-  },
-  {
-    title: "RAG Systems",
-    description: "Implementing Retrieval-Augmented Generation systems for context-aware AI applications with custom knowledge bases.",
-    icon: "Database",
-    technologies: ["Vector DBs", "Embeddings", "LangChain"],
-  },
-  {
-    title: "LLM Integration",
-    description: "Integrating large language models into production applications with prompt engineering and fine-tuning strategies.",
-    icon: "Brain",
-    technologies: ["GPT-4", "Claude", "Gemini"],
-  },
-  {
-    title: "API Development",
-    description: "Building robust RESTful and real-time APIs with FastAPI for AI-powered backend services.",
-    icon: "Zap",
-    technologies: ["FastAPI", "REST", "WebSockets"],
-  },
-  {
-    title: "Data Pipelines",
-    description: "Creating automated data processing pipelines for AI training, analysis, and reporting workflows.",
-    icon: "GitBranch",
-    technologies: ["Python", "PostgreSQL", "Redis"],
-  },
+export const navLinks = [
+  { name: 'Experience', href: '/#experience' },
+  { name: 'Projects', href: '/#projects' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Contact', href: '/#contact' },
 ];

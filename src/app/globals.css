@@ -1,85 +1,704 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   --color-slate-950: #020617;
-  --color-slate-900: #0f172a;
-  --color-slate-800: #1e293b;
-  --color-slate-700: #334155;
-  --color-slate-600: #475569;
-  --color-slate-500: #7b8aa2;
   --color-slate-400: #94a3b8;
   --color-slate-300: #cbd5e1;
   --color-slate-200: #e2e8f0;
-  
-  --color-blue-500: #3b82f6;
+
+  --color-blue-600: #2563eb;
   --color-blue-400: #60a5fa;
-  --color-purple-500: #a855f7;
+  --color-blue-300: #93c5fd;
+  --color-purple-600: #9333ea;
   --color-purple-400: #c084fc;
-  
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-glow: glow 3s ease-in-out infinite;
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+  --color-amber-300: #fcd34d;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem; /* the header stays on top */
+    -webkit-text-size-adjust: 100%;
   }
-  @keyframes glow {
-    0%, 100% { filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.3)); }
-    50% { filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.5)); }
-  }
-}
 
-:root {
-  --background: #020617;
-  --foreground: #f8fafc;
-  color-scheme: dark;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
-
-/* Selection Color */
-::selection {
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
-}
-
-/* Ripple Animation */
-@keyframes ripple {
-  to {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-/* Custom Cursor Interactive styles */
-@media (pointer: fine) {
   body {
-    cursor: none;
+    padding-top: 4.0625rem; /* the header */
+    background: var(--color-slate-950);
+    word-spacing: 0.04em;
+    color: var(--color-slate-300);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgb(96 165 250 / 0.15);
   }
-  a, button, [role="button"], input, textarea, select {
-    cursor: none;
+
+  h1,
+  h2,
+  h3 {
+    color: white;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  main {
+    overflow: clip; /* the glow of the first screen must not make a short page longer */
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-300);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background: rgb(59 130 246 / 0.4);
+    color: white;
+  }
+}
+
+/* ── Building blocks ──────────────────────────────────────────────────── */
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 68.75rem);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
+    scroll-margin-top: -1.75rem; /* the padding already leaves room */
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    letter-spacing: -0.025em;
+  }
+
+  /* clip, not hidden: hidden would cut the panel's content off from the page scroll that drives its animations */
+  .panel {
+    overflow: clip;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 1.25rem;
+    background: rgb(13 21 42 / 0.75);
+  }
+
+  .chip {
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    padding: 0.2rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-slate-200);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 0.05);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      box-shadow 300ms,
+      transform 300ms var(--ease-soft);
+  }
+
+  .button:hover {
+    border-color: rgb(255 255 255 / 0.32);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .button-small {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .button-primary,
+  .button-primary:hover {
+    border-color: transparent;
+    background: linear-gradient(100deg, var(--color-blue-600), var(--color-purple-600)) border-box;
+  }
+
+  .button-primary:hover {
+    box-shadow: 0 10px 30px -8px rgb(79 70 229 / 0.8);
+  }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--color-slate-300);
+    cursor: pointer;
+    transition:
+      color 200ms,
+      background-color 200ms,
+      border-color 200ms;
+  }
+
+  .icon-link:hover {
+    border-color: rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.1);
+    color: white;
+  }
+
+  .text-link {
+    display: inline-block;
+    margin-block: -0.5rem; /* easier to tap, without moving the text */
+    padding-block: 0.5rem;
+    color: white;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(96 165 250 / 0.7);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    transition:
+      color 200ms,
+      text-decoration-color 200ms;
+  }
+
+  .text-link:hover {
+    color: var(--color-blue-300);
+    text-decoration-color: currentColor;
+  }
+
+  /* A list of equally tall lines with an icon in front */
+  .rows {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    min-height: 6rem;
+    padding: 1rem 1.5rem;
+    outline-offset: -4px;
+    transition: background-color 200ms;
+  }
+
+  a.row:hover {
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .row-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 0.8rem;
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 60;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.75rem;
+    background: white;
+    color: var(--color-slate-950);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--color-slate-950);
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 0.65rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-slate-300);
+  transition: color 200ms;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-blue-400), var(--color-purple-400));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease-soft);
+}
+
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: white;
+}
+
+.nav-link[aria-current]::after {
+  transform: none;
+}
+
+.mobile-menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  background: #0a1022;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 200ms,
+    transform 250ms var(--ease-soft),
+    visibility 0s 250ms;
+}
+
+.menu-open .mobile-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Dims the page behind the open menu. A tap on it closes the menu. */
+@media (max-width: 1023px) {
+  .site-header::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(2 6 23 / 0.75);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 200ms,
+      visibility 0s 200ms;
+  }
+
+  .menu-open::before {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+.mobile-link {
+  padding: 0.6rem 1rem;
+  border-radius: 0.8rem;
+  font-weight: 500;
+  color: var(--color-slate-200);
+}
+
+.mobile-link:hover,
+.mobile-link[aria-current] {
+  background: rgb(255 255 255 / 0.07);
+  color: white;
+}
+
+/* ── First screen ─────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: 2.5rem 3rem;
+}
+
+/* The glow runs on behind the next section, so it has no edge */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -24rem;
+  z-index: -1;
+  background:
+    radial-gradient(46rem 34rem at 82% 19rem, rgb(79 70 229 / 0.2), transparent 70%),
+    radial-gradient(38rem 26rem at 4% 27rem, rgb(37 99 235 / 0.13), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: clamp(1.6rem, 8.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.name-gradient {
+  padding-bottom: 0.12em;
+  color: var(--color-blue-400);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .name-gradient {
+    background-image: linear-gradient(95deg, var(--color-blue-400), #818cf8 45%, var(--color-purple-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.portrait {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 1 / 1.15;
+  margin: 5.5rem auto 0;
+}
+
+/* A soft light behind the head, so dark hair stands out from the dark page */
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: -8rem 0 auto;
+  height: 20rem;
+  background: radial-gradient(closest-side, rgb(99 102 241 / 0.42), transparent);
+}
+
+.portrait-card {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 50% 34%, rgb(255 255 255 / 0.42), transparent 56%),
+    linear-gradient(150deg, #3b82f6, #4f46e5 48%, #7e22ce);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 30px 70px -30px rgb(79 70 229 / 0.9);
+}
+
+/* Cut at the sides and the bottom, open at the top: the person stands out of the frame */
+.portrait-person {
+  position: absolute;
+  inset: 0;
+  overflow-x: clip;
+  clip-path: inset(-40% 0 0 0 round 0 0 2rem 2rem);
+}
+
+.portrait-person img {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  width: 112%;
+  max-width: none;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 3rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 4.8vw, 3.5rem);
+  }
+
+  .portrait {
+    width: clamp(17rem, 36vw, 25rem);
+    margin-top: 4.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: min(100svh - 4rem, 43rem);
+  }
+}
+
+/* "Page not found" fills the screen between the header and the footer */
+.hero-lost {
+  min-height: calc(100svh - 9rem);
+}
+
+/* ── Project cards ────────────────────────────────────────────────────── */
+
+.project {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 1.5rem; /* its entrance moves it up a little */
+}
+
+.shot,
+.flow {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.shot img {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 500ms var(--ease-soft);
+}
+
+.flow {
+  --icon: 3.5rem;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-content: center;
+  padding-inline: 0.5rem;
+  background:
+    radial-gradient(rgb(148 163 184 / 0.2) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #10204d, #1b1650 55%, #34135f);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.flow li + li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--icon) / 2 - 1px);
+  right: calc(50% + var(--icon) / 2);
+  width: calc(100% - var(--icon));
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue-400), var(--color-purple-400));
+  transform-origin: left;
+}
+
+.flow-icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon);
+  height: var(--icon);
+  border: 2px solid rgb(129 140 248 / 0.8);
+  border-radius: 1.1rem;
+  background: var(--color-slate-950);
+}
+
+@media (min-width: 1024px) {
+  .flow {
+    font-size: 1rem;
+  }
+}
+
+/* ── Contact ──────────────────────────────────────────────────────────── */
+
+.contact {
+  background:
+    radial-gradient(34rem 20rem at 100% 0, rgb(147 51 234 / 0.28), transparent 70%),
+    radial-gradient(34rem 20rem at 0 100%, rgb(37 99 235 / 0.28), transparent 70%),
+    rgb(13 21 42);
+}
+
+.contact-email {
+  display: inline-block;
+  margin-block: -0.65rem;
+  padding-block: 0.65rem;
+  color: white;
+  font-size: clamp(1.0625rem, 5.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 200ms;
+}
+
+.contact-email:hover {
+  text-decoration-color: var(--color-blue-400);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+
+@keyframes rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Moves only. The text stays visible at every moment, also in full-page screenshots. */
+@keyframes settle {
+  from {
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: translateY(14%);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes light-up {
+  30% {
+    border-color: var(--color-blue-400);
+    box-shadow: 0 0 0 4px rgb(59 130 246 / 0.3);
+  }
+}
+
+.progress,
+.pointer-light {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The first screen enters with the page itself, without waiting for a script */
+  .enter {
+    animation: rise 700ms var(--ease-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  .portrait-person img {
+    animation: step-in 900ms var(--ease-soft) backwards;
+  }
+
+  /* The card you jumped to lights up once */
+  .project:target {
+    animation: light-up 1.6s ease-out 400ms;
+  }
+
+  /* Driven by the scroll position in the browser itself. Without support, everything is simply visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: settle ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 10rem;
+    }
+
+    .project.reveal:target {
+      animation:
+        settle ease-out both,
+        light-up 1.6s ease-out 400ms;
+      animation-timeline: view(), auto;
+      animation-range: entry 0 entry 10rem, normal;
+    }
+
+    /* The steps are connected one after the other */
+    .flow li + li::before {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 7rem entry 15rem;
+    }
+
+    .flow li:last-child::before {
+      animation-range: entry 13rem entry 21rem;
+    }
+
+    .progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-blue-400), var(--color-purple-400));
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portrait-card {
+      transform: perspective(60rem) rotateX(calc(var(--y, 0) * -8deg)) rotateY(calc(var(--x, 0) * 10deg));
+      transition: transform 400ms ease-out;
+    }
+
+    .portrait-person img {
+      transform: translateX(calc(var(--x, 0) * 7px));
+      transition: transform 400ms ease-out;
+    }
+
+    .shot:hover img {
+      transform: scale(1.04);
+    }
+
+    .pointer-light {
+      display: block;
+      position: fixed;
+      top: -20rem;
+      left: -20rem;
+      z-index: -1;
+      width: 40rem;
+      height: 40rem;
+      background: radial-gradient(closest-side, rgb(79 70 229 / 0.2), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 600ms,
+        transform 300ms ease-out;
+      will-change: transform;
+    }
   }
 }

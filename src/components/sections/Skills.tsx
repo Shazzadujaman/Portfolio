@@ -1,104 +1,25 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { skillCategories } from '@/lib/data';
-import SectionHeading from '@/components/ui/SectionHeading';
-import Card from '@/components/ui/Card';
-import Badge from '@/components/ui/Badge';
-import { Code2, Layers, Bot, Wrench } from 'lucide-react';
-import useScrollAnimation from '@/hooks/useScrollAnimation';
+import Section from '@/components/ui/Section';
+import { skillGroups } from '@/lib/data';
 
 export default function Skills() {
-  const { ref, isInView } = useScrollAnimation();
-
-  const getIcon = (name: string) => {
-    switch (name) {
-      case 'Code2':
-        return <Code2 className="w-6 h-6 text-blue-400" />;
-      case 'Layers':
-        return <Layers className="w-6 h-6 text-purple-400" />;
-      case 'Bot':
-        return <Bot className="w-6 h-6 text-emerald-400" />;
-      case 'Wrench':
-        return <Wrench className="w-6 h-6 text-amber-400" />;
-      default:
-        return <Code2 className="w-6 h-6" />;
-    }
-  };
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring' as const,
-        stiffness: 100,
-        damping: 18,
-      },
-    },
-  };
-
   return (
-    <section id="skills" className="py-24 bg-slate-950 relative overflow-hidden" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeading
-          badge="Expertise"
-          title="Technical Skills"
-          subtitle="The languages, frameworks and tools I work with."
-          align="center"
-        />
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16"
-        >
-          {skillCategories.map((cat, idx) => (
-            <motion.div key={idx} variants={cardVariants}>
-              <Card className="p-6 h-full flex flex-col hover:border-slate-800" hoverGlow>
-                {/* Header */}
-                <div className="flex items-center space-x-3.5 mb-5 pb-4 border-b border-white/5">
-                  <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
-                    {getIcon(cat.icon)}
-                  </div>
-                  <h3 className="font-bold text-white text-lg">{cat.name}</h3>
-                </div>
-
-                {/* Badges list */}
-                <div className="flex flex-wrap gap-2.5 mt-auto">
-                  {cat.skills.map((skill) => (
-                    <Badge
-                      key={skill}
-                      variant={
-                        cat.name === 'Backend'
-                          ? 'blue'
-                          : cat.name === 'Frontend'
-                          ? 'purple'
-                          : cat.name === 'AI'
-                          ? 'green'
-                          : 'neutral'
-                      }
-                    >
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+    <Section id="skills" title="Skills">
+      <dl className="panel reveal divide-y divide-white/10 px-6 md:px-8">
+        {skillGroups.map((group) => (
+          <div key={group.name} className="grid gap-3 py-5 sm:grid-cols-[9rem_1fr] sm:items-center">
+            <dt className="font-semibold text-white">{group.name}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li key={skill} className="chip">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 }

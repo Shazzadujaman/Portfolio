@@ -1,28 +1,19 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/layout/Navbar';
+import PointerLight from '@/components/effects/PointerLight';
 import Footer from '@/components/layout/Footer';
-import ScrollProgress from '@/components/effects/ScrollProgress';
-import CustomCursor from '@/components/effects/CustomCursor';
-import BackToTop from '@/components/effects/BackToTop';
-import ParticleBackground from '@/components/effects/ParticleBackground';
+import Navbar from '@/components/layout/Navbar';
 import { personalInfo, siteUrl } from '@/lib/data';
 
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-mono',
+const jakarta = Plus_Jakarta_Sans({
+  variable: '--font-jakarta',
   subsets: ['latin'],
   display: 'swap',
 });
 
 const title = `${personalInfo.name} | ${personalInfo.role}`;
-const description = `${personalInfo.role} at ${personalInfo.company}. ${personalInfo.shortBio}`;
+const description = `${personalInfo.role} at ${personalInfo.company}. ${personalInfo.summary}`;
 
 export const metadata: Metadata = {
   title,
@@ -60,38 +51,27 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: '#020617',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-      style={{ scrollBehavior: 'smooth' }}
-    >
-      <body className="relative bg-slate-950 text-slate-100 font-sans min-h-screen selection:bg-blue-500/20 selection:text-blue-400">
-        {/* Canvas Background Effects */}
-        <ParticleBackground />
-
-        {/* Scroll Progress Bar at the top */}
-        <ScrollProgress />
-
-        {/* Custom Cursor for Desktop */}
-        <CustomCursor />
-
-        {/* Header/Navbar */}
+    <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <PointerLight />
         <Navbar />
-
-        {/* Main Content */}
-        <main className="flex-grow">{children}</main>
-
-        {/* Footer */}
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
-
-        {/* Back to Top Button */}
-        <BackToTop />
       </body>
     </html>
   );

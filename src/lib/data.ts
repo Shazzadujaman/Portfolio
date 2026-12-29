@@ -1,314 +1,195 @@
-// =============================================================================
-// Portfolio Data — Single source of truth for all content
-//
+// All text on the site lives in this file.
 // To change the photo, the resume or a project picture, replace the file in
 // public/ and keep its name.
-// =============================================================================
 
-export interface Project {
-  title: string;
-  description: string;
-  /** My own part in the project. */
-  work: string[];
-  techStack: string[];
-  category: "software" | "ai" | "automation";
-  /** A public address only. Never a private repository, never my GitHub profile. */
-  liveDemo?: string;
-  /** Screenshot in public/projects, 16:9. */
-  image?: string;
-  /** How the product works. Shown in place of a screenshot. */
-  steps?: string[];
-}
-
-export interface Experience {
-  role: string;
-  organization: string;
-  location: string;
-  period: string;
-  description: string[];
-  technologies?: string[];
-}
-
-export interface Education {
-  institution: string;
-  location: string;
-  degree: string;
-  period: string;
-  details: string[];
-}
-
-export interface Achievement {
-  title: string;
-  event: string;
-  description: string;
-  icon: "trophy" | "medal" | "award" | "star";
-}
-
-export interface SkillCategory {
-  name: string;
-  icon: string;
-  skills: string[];
-}
-
-export interface OnlineProfile {
-  platform: string;
-  handle: string;
-  url: string;
-  icon: string;
-}
-
-export interface Stat {
-  label: string;
-  value: number;
-  suffix?: string;
-  decimals?: number;
-}
-
-// =============================================================================
-// Personal Info
-// =============================================================================
-
-export const siteUrl = "https://shazzadujaman-portfolio.netlify.app";
+export const siteUrl = 'https://shazzadujaman-portfolio.netlify.app';
 
 export const personalInfo = {
-  name: "Shazzadujaman Hemal",
-  role: "Junior Software Engineer",
-  company: "NoruvaLabs",
-  email: "shazzadjaman@gmail.com",
-  location: "Kushtia, Bangladesh",
-  github: "https://github.com/Shazzadujaman",
-  linkedin: "https://www.linkedin.com/in/shazzadujaman-hemal-b75266230",
-  codeforces: "https://codeforces.com/profile/Hemal__404",
-  resumeUrl: "/shazzadujaman-resume.pdf",
-  profileImage: "/shazzadujaman-photo.jpg",
-  shortBio:
-    "I build backend APIs and AI features with Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.",
+  name: 'Shazzadujaman Hemal',
+  shortName: 'Shazzad Hemal',
+  role: 'Junior Software Engineer',
+  company: 'NoruvaLabs',
+  email: 'shazzadjaman@gmail.com',
+  location: 'Kushtia, Bangladesh',
+  github: 'https://github.com/Shazzadujaman',
+  linkedin: 'https://www.linkedin.com/in/shazzadujaman-hemal-b75266230',
+  codeforces: 'https://codeforces.com/profile/Hemal__404',
+  resumeUrl: '/shazzadujaman-resume.pdf',
+  /** The office photo (shazzadujaman-photo.jpg) cut out, on a transparent background */
+  portrait: '/shazzadujaman-portrait.webp',
+  summary:
+    'I build backend APIs and AI features with Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.',
   bio: [
-    "I'm from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I've worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications.",
-    "Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra-University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.",
+    "I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications.",
+    'Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra-University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
+    'I speak Bangla (native) and English (professional).',
   ],
 };
 
-// =============================================================================
-// Roles for typing animation
-// =============================================================================
-
-export const typingRoles = [
-  "Backend Developer",
-  "Python & FastAPI Developer",
-  "Competitive Programmer",
-];
-
-// =============================================================================
-// Navigation Links
-// =============================================================================
-
+/** The menu, in the same order as the sections on the page. */
 export const navLinks = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Contact", href: "#contact" },
+  { name: 'About', id: 'about' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Achievements', id: 'achievements' },
+  { name: 'Education', id: 'education' },
+  { name: 'Contact', id: 'contact' },
 ];
 
-// =============================================================================
-// Skills
-// =============================================================================
-
-export const skillCategories: SkillCategory[] = [
-  {
-    name: "Backend",
-    icon: "Code2",
-    skills: ["Python", "FastAPI", "Django", "PostgreSQL", "SQLAlchemy", "Prisma", "Redis", "WebSockets", "REST APIs"],
-  },
-  {
-    name: "Frontend",
-    icon: "Layers",
-    skills: ["Next.js", "React", "TypeScript"],
-  },
-  {
-    name: "AI",
-    icon: "Bot",
-    skills: ["OpenAI API", "LangGraph", "RAG", "n8n"],
-  },
-  {
-    name: "Tools",
-    icon: "Wrench",
-    skills: ["Git", "Docker", "Linux"],
-  },
-];
-
-// =============================================================================
-// Experience
-// =============================================================================
-
-export const experiences: Experience[] = [
-  {
-    role: "Junior Software Engineer",
-    organization: "NoruvaLabs",
-    location: "Remote",
-    period: "June 2026 — Present",
-    description: [
-      "Noruva AI: I work on the backend, including REST APIs, database integration and the AI features behind a real-time assistant you can talk to.",
-      "Torii: I work on the backend and AI parts, including document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.",
-      "REVFORGE OS: I built the lead engine, including finding published business emails, the email verification gate and the sending pipeline.",
-      "PBaaS: I'm building this now. One short video becomes an AI avatar that makes weekly videos.",
-    ],
-    technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "REST APIs", "Next.js", "Git"],
-  },
-  {
-    role: "Joint Organizing Secretary",
-    organization: "Science Club, Islamic University",
-    location: "Kushtia, Bangladesh",
-    period: "2024 — Present",
-    description: [
-      "Organized and led major events, including the 1st National Science Fest and the Intra-University Programming Contest.",
-      "Managed event communication, scheduling and post-event reporting to the club executive committee.",
-    ],
-  },
-  {
-    role: "Batch Coordinator",
-    organization: "Competitive Programmers Union (CPU)",
-    location: "Islamic University",
-    period: "2022 — Present",
-    description: [
-      "Regularly take part in competitive programming contests and work with other members in contest preparation sessions.",
-    ],
-  },
-];
-
-// =============================================================================
-// Projects
-// =============================================================================
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  /** My own part in the product */
+  part: string;
+  stack: string[];
+  /** A public address only. Leave it out when the product is private. */
+  live?: string;
+  /** Screenshot, 16:9 */
+  image?: string;
+  /** How the product works, shown when there is no public screenshot */
+  steps?: { icon: 'search' | 'mail' | 'send' | 'video' | 'avatar' | 'calendar'; label: string }[];
+}
 
 export const projects: Project[] = [
   {
-    title: "Noruva AI",
-    description:
-      "A real-time AI assistant you can talk to. It helps people during meetings and interviews.",
-    work: ["REST APIs", "Database integration", "AI features behind the assistant"],
-    techStack: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "WebSockets", "OpenAI API", "LangGraph"],
-    category: "ai",
-    liveDemo: "https://ai.noruvalabs.com/en",
-    image: "/projects/noruva-ai.png",
+    id: 'noruva-ai',
+    title: 'Noruva AI',
+    description: 'A real-time AI assistant you can talk to. It helps people during meetings and interviews.',
+    part: 'the REST APIs, database and AI features',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets', 'OpenAI API', 'LangGraph'],
+    live: 'https://ai.noruvalabs.com/en',
+    image: '/projects/noruva-ai.png',
   },
   {
-    title: "Torii",
+    id: 'torii',
+    title: 'Torii',
     description:
-      "Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.",
-    work: ["Document processing", "Eligibility guidance and form preparation", "Saudi Arabia application flow"],
-    techStack: ["FastAPI", "Next.js", "PostgreSQL", "SQLAlchemy"],
-    category: "software",
-    liveDemo: "https://torii-web-gnmw66rqna-as.a.run.app/",
-    image: "/projects/torii.png",
+      'Helps people prepare immigration applications. It processes their documents, gives eligibility guidance and prepares the forms.',
+    part: 'the backend and AI, including the Saudi Arabia flow',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
+    live: 'https://torii-web-gnmw66rqna-as.a.run.app/',
+    image: '/projects/torii.png',
   },
   {
-    title: "REVFORGE OS",
+    id: 'revforge-os',
+    title: 'REVFORGE OS',
     description:
-      "Autonomous B2B lead generation and outbound email automation with AI agents. It finds real leads on companies' own websites, verifies their emails and sends outreach only to verified addresses.",
-    work: ["Finding published business emails", "Email verification gate", "Sending pipeline"],
-    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "AI agents", "Email automation APIs"],
-    category: "automation",
-    steps: ["Find leads", "Verify emails", "Send outreach"],
-  },
-  {
-    title: "PBaaS",
-    description:
-      "Personal Branding as a Service. You upload one 2\u2011minute video and get an AI avatar with your cloned voice that makes weekly videos.",
-    work: ["Building this product now"],
-    techStack: ["Next.js", "Supabase", "HeyGen API", "Remotion", "FFmpeg"],
-    category: "ai",
-    steps: ["Upload one video", "Get an AI avatar", "Weekly videos"],
-  },
-];
-
-// =============================================================================
-// Education
-// =============================================================================
-
-export const education: Education[] = [
-  {
-    institution: "Islamic University",
-    location: "Kushtia, Bangladesh",
-    degree: "BSc in Computer Science & Engineering",
-    period: "2021 — Present",
-    details: [
-      "Expected graduation: 2027",
-      "CGPA: 3.42",
-      "Coursework: Data Structures & Algorithms, OOP, Operating Systems, Database Management, Computer Networks",
+      "Finds B2B leads on companies’ own websites with AI agents, and sends outreach only to verified email addresses.",
+    part: 'the lead engine',
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'Email automation APIs'],
+    steps: [
+      { icon: 'search', label: 'Find leads' },
+      { icon: 'mail', label: 'Verify emails' },
+      { icon: 'send', label: 'Send outreach' },
     ],
   },
   {
-    institution: "Noakhali Government College",
-    location: "Noakhali, Bangladesh",
-    degree: "Higher Secondary Certificate (H.S.C) — Science",
-    period: "2018 — 2020",
-    details: [],
+    id: 'pbaas',
+    title: 'PBaaS',
+    description:
+      'Personal Branding as a Service. You upload one 2-minute video and get an AI avatar with your cloned voice that makes weekly videos.',
+    part: 'I’m building it now',
+    stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
+    steps: [
+      { icon: 'video', label: 'One video' },
+      { icon: 'avatar', label: 'AI avatar' },
+      { icon: 'calendar', label: 'Weekly videos' },
+    ],
   },
 ];
 
-// =============================================================================
-// Achievements
-// =============================================================================
+export const job = {
+  role: personalInfo.role,
+  company: personalInfo.company,
+  place: 'Remote',
+  period: 'June 2026 – Present',
+  stack: 'Python, FastAPI, PostgreSQL, SQLAlchemy, Next.js and Git',
+  /** One point per product. `project` is the id of its card. */
+  work: [
+    {
+      project: 'noruva-ai',
+      name: 'Noruva AI',
+      text: 'I work on the backend: REST APIs, database integration and the AI features behind a real-time assistant.',
+    },
+    {
+      project: 'torii',
+      name: 'Torii',
+      text: 'I work on the backend and AI: document processing, eligibility guidance, automated form preparation and the Saudi Arabia application flow.',
+    },
+    {
+      project: 'revforge-os',
+      name: 'REVFORGE OS',
+      text: 'I built the lead engine: finding published business emails, the email verification gate and the sending pipeline.',
+    },
+    {
+      project: 'pbaas',
+      name: 'PBaaS',
+      text: "I’m building this now. One short video becomes an AI avatar that makes weekly videos.",
+    },
+  ],
+};
 
-export const achievements: Achievement[] = [
+export const leadership = [
   {
-    title: "1st Runners-Up",
-    event: "ICT Olympiad, NSTU",
-    description: "Secured 1st Runners-Up position at the ICT Olympiad organized by Noakhali Science and Technology University.",
-    icon: "trophy",
+    role: 'Joint Organizing Secretary',
+    club: 'Science Club, Islamic University',
+    period: '2024 – Present',
+    text: 'I organized and led events such as the 1st National Science Fest and the Intra-University Programming Contest, and managed their communication, scheduling and reports.',
   },
   {
-    title: "Champion Team Member",
-    event: "Intra-University Programming Contest",
-    description: "Won the championship at the Intra-University Programming Contest organized by IT Club, Islamic University.",
-    icon: "trophy",
-  },
-  {
-    title: "2nd Runner-Up",
-    event: "CPU Programming Contest",
-    description: "Achieved 2nd Runner-Up in the Programming Contest organized by Competitive Programmers Union (CPU).",
-    icon: "medal",
+    role: 'Batch Coordinator',
+    club: 'Competitive Programmers Union (CPU)',
+    period: '2022 – Present',
+    text: 'I regularly take part in contests and prepare for them together with other members.',
   },
 ];
 
-// =============================================================================
-// Online Profiles (Competitive Programming)
-// =============================================================================
-
-/** Problems solved, rounded down. Shown once, in the Competitive Programming section. */
-export const solved = { total: 1000, codeforces: 600 };
-
-export const onlineProfiles: OnlineProfile[] = [
+export const skillGroups = [
   {
-    platform: "Codeforces",
-    handle: "Hemal__404",
+    name: 'Backend',
+    skills: ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'SQLAlchemy', 'Prisma', 'Redis', 'WebSockets', 'REST APIs'],
+  },
+  { name: 'Frontend', skills: ['Next.js', 'React', 'TypeScript'] },
+  { name: 'AI', skills: ['OpenAI API', 'LangGraph', 'RAG', 'n8n'] },
+  { name: 'Tools', skills: ['Git', 'Docker', 'Linux'] },
+];
+
+export const awards = [
+  { title: 'Champion team', event: 'Intra-University Programming Contest, IT Club, Islamic University' },
+  { title: '1st Runners-Up', event: 'ICT Olympiad, Noakhali Science and Technology University (NSTU)' },
+  { title: '2nd Runner-Up', event: 'Programming Contest, Competitive Programmers Union (CPU)' },
+];
+
+export const profiles = [
+  {
+    name: 'Codeforces',
+    detail: '600+ problems solved, Div. 2 and Div. 3 contests',
     url: personalInfo.codeforces,
-    icon: "Code",
+    icon: 'codeforces',
   },
-  {
-    platform: "CodeChef",
-    handle: "hemal_007",
-    url: "https://www.codechef.com/users/hemal_007",
-    icon: "ChefHat",
-  },
-  {
-    platform: "LeetCode",
-    handle: "Geek__007",
-    url: "https://leetcode.com/Geek__007",
-    icon: "Terminal",
-  },
+  { name: 'CodeChef', detail: '2-star coder', url: 'https://www.codechef.com/users/hemal_007', icon: 'codechef' },
+  { name: 'LeetCode', detail: 'Geek__007', url: 'https://leetcode.com/Geek__007', icon: 'leetcode' },
+] as const;
+
+/** Each number appears only once on the page. */
+export const stats = [
+  { value: projects.length, suffix: '', label: `products I work on at ${personalInfo.company}` },
+  { value: 1000, suffix: '+', label: 'programming problems solved' },
+  { value: awards.length, suffix: '', label: 'competition awards' },
 ];
 
-// =============================================================================
-// Stats
-// =============================================================================
-
-export const stats: Stat[] = [
-  { label: "Work Projects", value: projects.length },
-  { label: "Awards", value: achievements.length },
-  { label: "CGPA", value: 3.42, decimals: 2 },
-  { label: "Graduation", value: 2027 },
+export const education = [
+  {
+    period: '2021 – Present',
+    degree: 'BSc in Computer Science & Engineering',
+    school: 'Islamic University, Kushtia',
+    text: 'CGPA 3.42, expected graduation in 2027. Courses include data structures and algorithms, OOP, operating systems, databases and computer networks.',
+  },
+  {
+    period: '2018 – 2020',
+    degree: 'Higher Secondary Certificate (HSC), Science',
+    school: 'Noakhali Government College',
+  },
 ];

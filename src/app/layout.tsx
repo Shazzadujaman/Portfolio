@@ -1,58 +1,59 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import ThemeProvider from '@/providers/ThemeProvider';
-import Navbar from '@/components/layout/Navbar';
+import PointerLight from '@/components/effects/PointerLight';
+import SmoothWheel from '@/components/effects/SmoothWheel';
 import Footer from '@/components/layout/Footer';
-import ScrollProgress from '@/components/effects/ScrollProgress';
-import CustomCursor from '@/components/effects/CustomCursor';
-import BackToTop from '@/components/effects/BackToTop';
-import ParticleBackground from '@/components/effects/ParticleBackground';
+import Navbar from '@/components/layout/Navbar';
+import { personalInfo, siteUrl } from '@/lib/data';
 
-const inter = Inter({
-  variable: '--font-inter',
+const jakarta = Plus_Jakarta_Sans({
+  variable: '--font-jakarta',
   subsets: ['latin'],
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-mono',
-  subsets: ['latin'],
-  display: 'swap',
-});
+const title = `${personalInfo.name} | ${personalInfo.role}`;
+const description = `${personalInfo.role} at ${personalInfo.company}. ${personalInfo.summary}`;
 
 export const metadata: Metadata = {
-  title: 'Shazzad Hemal | Software Engineer & AI Automation',
-  description: 'Personal portfolio of Shazzadujaman Hemal, a Junior Software Engineer, AI Automation Specialist, and Competitive Programmer from Bangladesh.',
+  title,
+  description,
   keywords: [
     'Shazzad Hemal',
     'Shazzadujaman Hemal',
-    'Software Engineer',
-    'AI Automation',
-    'Competitive Programming',
-    'Django Developer',
+    'Junior Software Engineer',
+    'Backend Developer',
     'Python Developer',
+    'FastAPI',
+    'Next.js',
+    'NoruvaLabs',
+    'Competitive Programming',
     'Bangladesh Developer',
   ],
-  authors: [{ name: 'Shazzadujaman Hemal' }],
-  creator: 'Shazzadujaman Hemal',
+  authors: [{ name: personalInfo.name }],
+  creator: personalInfo.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://shazzadhemal.com',
-    title: 'Shazzad Hemal | Software Engineer & AI Automation',
-    description: 'Personal portfolio of Shazzadujaman Hemal, a Junior Software Engineer, AI Automation Specialist, and Competitive Programmer.',
-    siteName: 'Shazzad Hemal Portfolio',
+    url: siteUrl,
+    title,
+    description,
+    siteName: personalInfo.name,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Shazzad Hemal | Software Engineer & AI Automation',
-    description: 'Personal portfolio of Shazzadujaman Hemal, a Junior Software Engineer, AI Automation Specialist, and Competitive Programmer.',
+    card: 'summary',
+    title,
+    description,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#020617',
 };
 
 export default function RootLayout({
@@ -61,34 +62,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-      style={{ scrollBehavior: 'smooth' }}
-    >
-      <body className="relative bg-slate-950 text-slate-100 font-sans min-h-screen selection:bg-blue-500/20 selection:text-blue-400">
-        <ThemeProvider>
-          {/* Canvas Background Effects */}
-          <ParticleBackground />
-
-          {/* Scroll Progress Bar at the top */}
-          <ScrollProgress />
-
-          {/* Custom Cursor for Desktop */}
-          <CustomCursor />
-
-          {/* Header/Navbar */}
-          <Navbar />
-
-          {/* Main Content */}
-          <main className="flex-grow">{children}</main>
-
-          {/* Footer */}
-          <Footer />
-
-          {/* Back to Top Button */}
-          <BackToTop />
-        </ThemeProvider>
+    <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <PointerLight />
+        <SmoothWheel />
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

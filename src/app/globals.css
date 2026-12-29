@@ -444,16 +444,18 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding-block: 3rem;
+    padding-block: clamp(1.5rem, 5vh, 3rem);
   }
 
   .hero-title {
     font-size: clamp(2.25rem, 4.8vw, 3.5rem);
   }
 
+  /* Next to the text, and small enough to fit a low window */
   .portrait {
-    width: clamp(17rem, 36vw, 25rem);
-    margin-top: 4.5rem;
+    --width: clamp(16rem, min(36vw, (100vh - 8rem) / 1.35), 25rem);
+    width: var(--width);
+    margin-top: calc(var(--width) * 0.19);
   }
 }
 

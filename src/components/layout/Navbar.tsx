@@ -78,8 +78,8 @@ export default function Navbar() {
   return (
     <header className={`site-header ${open ? 'menu-open' : ''}`}>
       <div className="wrap flex h-16 items-center justify-between gap-6">
-        <a href={isHome ? '#top' : '/'} className="flex min-h-11 items-center gap-2 text-lg font-bold tracking-tight text-white">
-          <Logo className="size-7" />
+        <a href={isHome ? '#top' : '/'} className="flex min-h-11 items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+          <Logo className="size-8" />
           {personalInfo.shortName}
         </a>
 

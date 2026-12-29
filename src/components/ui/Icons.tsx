@@ -43,15 +43,23 @@ export const CodeforcesIcon = ({ className = 'size-5' }: IconProps) => (
   </svg>
 );
 
-/** The H from the header. The browser tab uses the same shape (src/app/icon.svg). */
+/** The H from the header. The browser tab uses the same drawing (src/app/icon.svg). */
 export const Logo = ({ className = 'size-8' }: IconProps) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="logo" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="20" y2="20">
-        <stop stopColor="#60a5fa" />
+      <linearGradient id="logo" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="30" y2="30">
+        <stop stopColor="#3b82f6" />
+        <stop offset="0.55" stopColor="#6366f1" />
         <stop offset="1" stopColor="#a855f7" />
       </linearGradient>
     </defs>
-    <path d="M6 4v16M18 4v16M6 12h12" stroke="url(#logo)" strokeWidth="3" strokeLinecap="round" />
+    <rect width="32" height="32" rx="9.5" fill="url(#logo)" />
+    <path
+      d="M10.5 8.5v15M21.5 8.5v15M10.5 18.5l11-5"
+      stroke="#fff"
+      strokeWidth="3.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );

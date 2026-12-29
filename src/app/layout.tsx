@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import PointerLight from '@/components/effects/PointerLight';
+import SmoothWheel from '@/components/effects/SmoothWheel';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import { personalInfo, siteUrl } from '@/lib/data';
@@ -67,6 +68,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <PointerLight />
+        <SmoothWheel />
         <Navbar />
         <main id="main" tabIndex={-1}>
           {children}

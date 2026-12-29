@@ -18,7 +18,7 @@ export default function Achievements() {
             const Icon = index === 0 ? Trophy : Medal;
             return (
               <li key={award.title} className="row">
-                <span className="row-icon text-amber-300">
+                <span className={`row-icon medal-${index + 1}`}>
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -39,7 +39,7 @@ export default function Achievements() {
                   <p className="text-base leading-snug text-slate-400">{profile.detail}</p>
                 </div>
                 <ArrowUpRight
-                  className="size-5 shrink-0 text-slate-400 transition-colors group-hover:text-white"
+                  className="size-5 shrink-0 text-slate-400 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                   aria-hidden="true"
                 />
               </a>

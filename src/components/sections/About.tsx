@@ -13,8 +13,8 @@ export default function About() {
         </div>
         <ul aria-label="In numbers" className="panel reveal divide-y divide-white/10 px-6">
           {stats.map((stat) => (
-            <li key={stat.label} className="flex items-center gap-5 py-5">
-              <span className="w-28 shrink-0 text-4xl font-bold tracking-tight text-white">
+            <li key={stat.label} className="flex items-center gap-4 py-5 sm:gap-5">
+              <span className="w-24 shrink-0 text-3xl sm:w-28 sm:text-4xl font-bold tracking-tight text-white">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </span>
               <span className="leading-snug text-slate-300">{stat.label}</span>

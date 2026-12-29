@@ -10,13 +10,13 @@ export const personalInfo = {
   role: 'Junior Software Engineer',
   company: 'NoruvaLabs',
   email: 'shazzadjaman@gmail.com',
+  phone: '+8801824774705',
   location: 'Kushtia, Bangladesh',
   github: 'https://github.com/Shazzadujaman',
   linkedin: 'https://www.linkedin.com/in/shazzadujaman-hemal-b75266230',
   codeforces: 'https://codeforces.com/profile/Hemal__404',
   resumeUrl: '/shazzadujaman-resume.pdf',
   /** The office photo (shazzadujaman-photo.jpg) cut out, on a transparent background */
-  portrait: '/shazzadujaman-portrait.webp',
   summary:
     'I build backend APIs and AI features with Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.',
   bio: [
@@ -37,6 +37,12 @@ export const navLinks = [
   { name: 'Contact', id: 'contact' },
 ];
 
+export interface Step {
+  icon: 'search' | 'mail' | 'send' | 'video' | 'avatar' | 'calendar';
+  label: string;
+  text: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -46,10 +52,10 @@ export interface Project {
   stack: string[];
   /** A public address only. Leave it out when the product is private. */
   live?: string;
-  /** Screenshot, 16:9 */
-  image?: string;
+  /** A tall screenshot. The card scrolls through it. */
+  image?: { src: string; width: number; height: number };
   /** How the product works, shown when there is no public screenshot */
-  steps?: { icon: 'search' | 'mail' | 'send' | 'video' | 'avatar' | 'calendar'; label: string }[];
+  steps?: Step[];
 }
 
 export const projects: Project[] = [
@@ -60,7 +66,7 @@ export const projects: Project[] = [
     part: 'the REST APIs, database and AI features',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'WebSockets', 'OpenAI API', 'LangGraph'],
     live: 'https://ai.noruvalabs.com/en',
-    image: '/projects/noruva-ai.png',
+    image: { src: '/projects/noruva-ai.webp', width: 1280, height: 2030 },
   },
   {
     id: 'torii',
@@ -70,7 +76,7 @@ export const projects: Project[] = [
     part: 'the backend and AI, including the Saudi Arabia flow',
     stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy'],
     live: 'https://torii-web-gnmw66rqna-as.a.run.app/',
-    image: '/projects/torii.png',
+    image: { src: '/projects/torii.webp', width: 1280, height: 1530 },
   },
   {
     id: 'revforge-os',
@@ -80,9 +86,9 @@ export const projects: Project[] = [
     part: 'the lead engine',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'AI agents', 'Email automation APIs'],
     steps: [
-      { icon: 'search', label: 'Find leads' },
-      { icon: 'mail', label: 'Verify emails' },
-      { icon: 'send', label: 'Send outreach' },
+      { icon: 'search', label: 'Find leads', text: 'AI agents look for leads on companies’ own websites.' },
+      { icon: 'mail', label: 'Verify emails', text: 'The verification gate checks every email address.' },
+      { icon: 'send', label: 'Send outreach', text: 'The pipeline writes only to the verified addresses.' },
     ],
   },
   {
@@ -93,9 +99,9 @@ export const projects: Project[] = [
     part: 'I’m building it now',
     stack: ['Next.js', 'Supabase', 'HeyGen API', 'Remotion', 'FFmpeg'],
     steps: [
-      { icon: 'video', label: 'One video' },
-      { icon: 'avatar', label: 'AI avatar' },
-      { icon: 'calendar', label: 'Weekly videos' },
+      { icon: 'video', label: 'One video', text: 'You upload a single video of yourself.' },
+      { icon: 'avatar', label: 'AI avatar', text: 'It becomes an avatar that speaks with your cloned voice.' },
+      { icon: 'calendar', label: 'Weekly videos', text: 'The avatar makes new videos every week.' },
     ],
   },
 ];
@@ -106,7 +112,7 @@ export const job = {
   logo: '/noruvalabs-logo.png',
   place: 'Remote',
   period: 'June 2026 – Present',
-  stack: 'Python, FastAPI, PostgreSQL, SQLAlchemy, Next.js and Git',
+  stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Next.js', 'Git'],
   /** One point per product. `project` is the id of its card. */
   work: [
     {
@@ -136,16 +142,18 @@ export const leadership = [
   {
     role: 'Joint Organizing Secretary',
     club: 'Science Club, Islamic University',
+    icon: 'science',
     period: '2024 – Present',
     text: 'I organized and led events such as the 1st National Science Fest and the Intra-University Programming Contest, and managed their communication, scheduling and reports.',
   },
   {
     role: 'Batch Coordinator',
     club: 'Competitive Programmers Union (CPU)',
+    icon: 'programmers',
     period: '2022 – Present',
     text: 'I regularly take part in contests and prepare for them together with other members.',
   },
-];
+] as const;
 
 export const skillGroups = [
   {
@@ -155,7 +163,7 @@ export const skillGroups = [
   { name: 'Frontend', skills: ['Next.js', 'React', 'TypeScript'] },
   { name: 'AI', skills: ['OpenAI API', 'LangGraph', 'RAG', 'n8n'] },
   { name: 'Tools', skills: ['Git', 'Docker', 'Linux'] },
-];
+] as const;
 
 export const awards = [
   { title: 'Champion team', event: 'Intra-University Programming Contest, IT Club, Islamic University' },
@@ -181,16 +189,19 @@ export const stats = [
   { value: awards.length, suffix: '', label: 'competition awards' },
 ];
 
-export const education = [
-  {
+export const education = {
+  degree: {
     period: '2021 – Present',
-    degree: 'BSc in Computer Science & Engineering',
+    start: 2021,
+    graduation: 2027,
+    title: 'BSc in Computer Science & Engineering',
     school: 'Islamic University, Kushtia',
-    text: 'CGPA 3.42, expected graduation in 2027. Courses include data structures and algorithms, OOP, operating systems, databases and computer networks.',
+    cgpa: '3.42',
+    courses: ['Data structures and algorithms', 'OOP', 'Operating systems', 'Databases', 'Computer networks'],
   },
-  {
+  college: {
     period: '2018 – 2020',
-    degree: 'Higher Secondary Certificate (HSC), Science',
+    title: 'Higher Secondary Certificate (HSC), Science',
     school: 'Noakhali Government College',
   },
-];
+};

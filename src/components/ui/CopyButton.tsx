@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
 const messages = {
-  ready: 'Copy email',
+  ready: 'Copy',
   copied: 'Copied',
-  blocked: 'Copying is blocked, select the text',
+  blocked: 'Blocked',
 };
 
 export default function CopyButton({ text }: { text: string }) {
@@ -30,9 +30,9 @@ export default function CopyButton({ text }: { text: string }) {
   const Icon = state === 'copied' ? Check : Copy;
 
   return (
-    <button type="button" onClick={copy} className="button min-w-40">
+    <button type="button" onClick={copy} aria-label={state === 'ready' ? 'Copy email' : undefined} className="button button-small copy-button">
       <Icon className="size-4.5" aria-hidden="true" />
-      <span aria-live="polite">{messages[state]}</span>
+      <span aria-live="polite" className="max-lg:sr-only">{messages[state]}</span>
     </button>
   );
 }

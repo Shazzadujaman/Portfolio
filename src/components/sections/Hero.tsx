@@ -4,6 +4,8 @@ import { ArrowDown, FileText, Mail } from 'lucide-react';
 import Tilt from '@/components/effects/Tilt';
 import { CodeforcesIcon, GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { personalInfo } from '@/lib/data';
+// Imported, so its address changes with the picture and no browser keeps showing an old one
+import portrait from '../../../public/shazzadujaman-portrait.webp';
 
 const links = [
   { name: 'GitHub', href: personalInfo.github, icon: <GithubIcon /> },
@@ -61,10 +63,8 @@ export default function Hero() {
             <div className="portrait-panel" />
             <div className="portrait-person">
               <Image
-                src={personalInfo.portrait}
+                src={portrait}
                 alt={`Portrait of ${personalInfo.name}`}
-                width={1000}
-                height={1250}
                 sizes="(max-width: 440px) 104vw, 448px"
                 quality={90}
                 preload

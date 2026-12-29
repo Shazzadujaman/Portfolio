@@ -17,6 +17,13 @@
   --color-amber-300: #fcd34d;
 }
 
+/* The strength of the light on a card. Registered, so that it can fade. */
+@property --glow {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* ── Base ─────────────────────────────────────────────────────────────── */
 
 @layer base {
@@ -87,6 +94,22 @@
     scroll-margin-top: -1.75rem; /* the padding already leaves room */
   }
 
+  .section-centered {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .section-centered .section-title::after {
+    content: '';
+    display: block;
+    width: 4rem;
+    height: 4px;
+    margin: 0.9rem auto 1rem;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--color-blue-400), var(--color-purple-400));
+  }
+
   .section-title {
     font-size: clamp(1.75rem, 3.2vw, 2.25rem);
     letter-spacing: -0.025em;
@@ -94,10 +117,19 @@
 
   /* clip, not hidden: hidden would cut the panel's content off from the page scroll that drives its animations */
   .panel {
+    --fill: linear-gradient(#0b1225, #0b1225) padding-box;
+    --glow: 0;
+    position: relative;
     overflow: clip;
-    border: 1px solid rgb(255 255 255 / 0.1);
+    border: 1px solid transparent;
     border-radius: 1.25rem;
-    background: rgb(13 21 42 / 0.75);
+    /* From the top: light on the card, the card, light on its border, the border */
+    background:
+      radial-gradient(24rem circle at var(--light-x, 50%) var(--light-y, 0), rgb(99 102 241 / calc(var(--glow) * 0.14)), transparent) padding-box,
+      var(--fill),
+      radial-gradient(18rem circle at var(--light-x, 50%) var(--light-y, 0), rgb(147 160 255 / var(--glow)), transparent) border-box,
+      linear-gradient(#1f2638, #1f2638) border-box;
+    transition: --glow 350ms;
   }
 
   .chip {
@@ -109,6 +141,275 @@
     font-weight: 500;
     line-height: 1.6;
     color: var(--color-slate-200);
+  }
+
+  .skills {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .skill-tiles {
+    display: grid;
+    flex-grow: 1;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 50% - 0.3rem), 1fr));
+    gap: 0.6rem;
+  }
+
+  .skill {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 3.5rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.09);
+    border-radius: 0.85rem;
+    background: rgb(255 255 255 / 0.03);
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .skill-name {
+    color: var(--color-slate-200);
+    font-size: clamp(0.875rem, 4.2vw, 1rem);
+    font-weight: 600;
+  }
+
+  .skill-note {
+    color: #a5b4fc;
+    font-size: 0.8125rem;
+  }
+
+  .skill-button {
+    border-color: rgb(129 140 248 / 0.35);
+    background: linear-gradient(150deg, rgb(59 130 246 / 0.2), rgb(99 102 241 / 0.08));
+    cursor: pointer;
+    transition:
+      border-color 200ms,
+      transform 250ms var(--ease-soft);
+  }
+
+  .skill-button .skill-name {
+    color: white;
+  }
+
+  .skill-button:hover {
+    border-color: rgb(165 180 252 / 0.9);
+    transform: translateY(-2px);
+  }
+
+  .skill-button:active {
+    transform: scale(0.97);
+  }
+
+  .skill-button[aria-pressed='true'] {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--color-blue-600), var(--color-purple-600)) border-box;
+  }
+
+  .skill-button[aria-pressed='true'] .skill-note {
+    color: white;
+  }
+
+  /* Backend is the main group: it stands beside the three others */
+  @media (min-width: 900px) {
+    .skills {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .skill-card:first-child {
+      grid-row: span 3;
+    }
+
+    .skill-card:first-child .skill-tiles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Four skills: two and two, not three and one */
+    .skill-tiles:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-answer {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Always there, so choosing a skill does not move the page */
+  .skill-answer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    min-height: 4.5rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1.1rem;
+    background: #070d1e;
+    font-size: 1rem;
+  }
+
+  /* On a phone the list is taller than the screen: the answer comes to where you are */
+  .skill-answer[data-chosen='true'] {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 1;
+    border-color: rgb(129 140 248 / 0.6);
+  }
+
+  .skill-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 0.8rem;
+    color: white;
+    font-weight: 600;
+    transition:
+      background-color 200ms,
+      border-color 200ms;
+  }
+
+  .skill-place:hover {
+    border-color: rgb(255 255 255 / 0.32);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  /* A product inside the job card. The whole tile is the link. */
+  .tile {
+    position: relative;
+    padding: 1rem 1.15rem 1.15rem;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.025);
+    transition:
+      background-color 250ms,
+      border-color 250ms;
+  }
+
+  .tile:hover {
+    border-color: rgb(129 140 248 / 0.55);
+    background: rgb(99 102 241 / 0.1);
+  }
+
+  .tile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-weight: 600;
+  }
+
+  .tile-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .tile-link svg {
+    color: var(--color-slate-400);
+    transition:
+      color 250ms,
+      transform 250ms var(--ease-soft);
+  }
+
+  .tile:hover svg {
+    color: white;
+    transform: translateY(3px);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--color-slate-300);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgb(148 163 184 / 0.45);
+    border-radius: 0.8rem;
+    background: rgb(2 6 23 / 0.6);
+    color: white;
+    font-size: 1rem; /* smaller text makes iPhones zoom in */
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 200ms;
+  }
+
+  .field ::placeholder {
+    color: var(--color-slate-400);
+    opacity: 1;
+  }
+
+  .field input:hover,
+  .field textarea:hover {
+    border-color: rgb(165 180 252 / 0.8);
+  }
+
+  .detail {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .detail .row-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .cv-button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+
+  /* The whole card is the link. The copy button stays on top of it. */
+  .detail-link {
+    color: white;
+    font-size: clamp(0.875rem, 4vw, 1rem);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1.2rem;
+  }
+
+  .copy-button {
+    position: relative;
+    flex-shrink: 0;
+    min-width: 2.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .copy-button {
+      min-width: 6.25rem;
+    }
   }
 
   .button {
@@ -418,7 +719,7 @@
   inset: 0;
   border-radius: 2rem;
   background:
-    radial-gradient(circle at 50% 34%, rgb(255 255 255 / 0.42), transparent 56%),
+    radial-gradient(circle at 50% 34%, rgb(129 140 248 / 0.45), transparent 60%),
     linear-gradient(150deg, #3b82f6, #4f46e5 48%, #7e22ce);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.18),
@@ -470,6 +771,64 @@
   min-height: calc(100svh - 9rem);
 }
 
+/* ── The job: the main card of the page ───────────────────────────────── */
+
+.job {
+  --fill:
+    radial-gradient(40rem 18rem at 0 0, rgb(37 99 235 / 0.3), transparent 70%) padding-box,
+    radial-gradient(40rem 18rem at 100% 0, rgb(126 34 206 / 0.28), transparent 70%) padding-box,
+    linear-gradient(#0c1430, #0c1430) padding-box;
+  /* Its border is always lit */
+  background:
+    var(--fill),
+    linear-gradient(110deg, var(--color-blue-400), #6366f1 45%, var(--color-purple-400)) border-box;
+  box-shadow: 0 1.5rem 4rem -1.5rem rgb(79 70 229 / 0.55);
+}
+
+.job-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.job-logo {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.job-title {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+}
+
+.job-stack {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .job-head {
+    gap: 1.25rem;
+    padding: 1.75rem 1.75rem 0.5rem;
+  }
+
+  .job-logo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .job-head {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .job-stack {
+    grid-column: auto;
+    max-width: 21rem;
+  }
+}
+
 /* ── Project cards ────────────────────────────────────────────────────── */
 
 .project {
@@ -478,53 +837,94 @@
   scroll-margin-top: 1.5rem; /* its entrance moves it up a little */
 }
 
-.shot,
-.flow {
+/* The picture area on top of a card */
+.stage {
   position: relative;
-  aspect-ratio: 16 / 9;
+  display: block;
+  aspect-ratio: 16 / 10;
   overflow: clip;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  background:
+    radial-gradient(rgb(148 163 184 / 0.18) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #10204d, #1b1650 55%, #34135f);
 }
 
-.shot img {
-  object-fit: cover;
-  object-position: top;
-  transition: transform 500ms var(--ease-soft);
+/* The product's own page in a window. It scrolls by while you point at the card. */
+.shot {
+  view-timeline: --shot;
+}
+
+.shot-window {
+  container-type: size;
+  position: absolute;
+  inset: 9% 7% -1px;
+  overflow: clip;
+  border-radius: 0.9rem 0.9rem 0 0;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.22),
+    0 1.5rem 3rem rgb(2 6 23 / 0.6);
+}
+
+.shot-window img {
+  width: 100%;
+  height: auto;
 }
 
 .flow {
   --icon: 3.5rem;
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
   padding-inline: 0.5rem;
-  background:
-    radial-gradient(rgb(148 163 184 / 0.2) 1px, transparent 1px) 0 0 / 18px 18px,
-    linear-gradient(135deg, #10204d, #1b1650 55%, #34135f);
   color: white;
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
   text-align: center;
 }
 
-.flow li {
-  position: relative;
+.flow-steps {
   display: grid;
-  justify-items: center;
-  gap: 0.75rem;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
 }
 
-.flow li + li::before {
+.flow-steps li {
+  position: relative;
+}
+
+/* The line from the step before. It fills up when this step is reached. */
+.flow-steps li + li::before,
+.flow-steps li + li::after {
   content: '';
   position: absolute;
   top: calc(var(--icon) / 2 - 1px);
   right: calc(50% + var(--icon) / 2);
   width: calc(100% - var(--icon));
   height: 2px;
+  background: rgb(148 163 184 / 0.35);
+}
+
+.flow-steps li + li::after {
   background: linear-gradient(90deg, var(--color-blue-400), var(--color-purple-400));
+  transform: scaleX(0);
   transform-origin: left;
+  transition: transform 450ms var(--ease-soft);
+}
+
+.flow-steps li[data-done='true']::after {
+  transform: none;
+}
+
+.flow-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-inline: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
 }
 
 .flow-icon {
@@ -532,44 +932,87 @@
   place-items: center;
   width: var(--icon);
   height: var(--icon);
-  border: 2px solid rgb(129 140 248 / 0.8);
+  border: 2px solid #47507a;
   border-radius: 1.1rem;
   background: var(--color-slate-950);
+  transition:
+    border-color 300ms,
+    background-color 300ms,
+    transform 300ms var(--ease-soft);
+}
+
+li[data-done='true'] .flow-icon {
+  border-color: #818cf8;
+}
+
+.flow-step[aria-pressed='true'] .flow-icon {
+  background: #4f46e5;
+  transform: scale(1.08);
+}
+
+.flow-text {
+  min-height: 3em; /* two lines, so the card keeps its size */
+  max-width: 24rem;
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+  color: var(--color-slate-200);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 @media (min-width: 1024px) {
-  .flow {
+  .flow-step {
     font-size: 1rem;
   }
+}
+
+/* ── Awards and education ─────────────────────────────────────────────── */
+
+.medal-1 {
+  color: #fcd34d;
+}
+
+.medal-2 {
+  color: #d5dce8;
+}
+
+.medal-3 {
+  color: #e8a26a;
+}
+
+.cgpa strong {
+  display: block;
+  color: white;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.years {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.35rem;
+}
+
+.years span {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: rgb(148 163 184 / 0.25);
+}
+
+.years [data-done='true'] {
+  background: linear-gradient(90deg, var(--color-blue-400), #818cf8);
 }
 
 /* ── Contact ──────────────────────────────────────────────────────────── */
 
 .contact {
-  background:
-    radial-gradient(34rem 20rem at 100% 0, rgb(147 51 234 / 0.28), transparent 70%),
-    radial-gradient(34rem 20rem at 0 100%, rgb(37 99 235 / 0.28), transparent 70%),
-    rgb(13 21 42);
-}
-
-.contact-email {
-  display: inline-block;
-  margin-block: -0.65rem;
-  padding-block: 0.65rem;
-  color: white;
-  font-size: clamp(1.0625rem, 5.2vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-  transition: text-decoration-color 200ms;
-}
-
-.contact-email:hover {
-  text-decoration-color: var(--color-blue-400);
+  --fill:
+    radial-gradient(24rem 14rem at 100% 0, rgb(147 51 234 / 0.28), transparent 70%) padding-box,
+    radial-gradient(24rem 14rem at 0 100%, rgb(37 99 235 / 0.28), transparent 70%) padding-box,
+    linear-gradient(#0d152a, #0d152a) padding-box;
 }
 
 /* ── Motion ───────────────────────────────────────────────────────────── */
@@ -584,13 +1027,19 @@
 /* Moves only. The text stays visible at every moment, also in full-page screenshots. */
 @keyframes settle {
   from {
-    transform: translateY(2rem);
+    transform: translateY(0.75rem);
   }
 }
 
 @keyframes step-in {
   from {
     transform: translateY(14%);
+  }
+}
+
+@keyframes page-by {
+  to {
+    transform: translateY(calc(100cqh - 100%));
   }
 }
 
@@ -648,17 +1097,6 @@
       animation-range: entry 0 entry 10rem, normal;
     }
 
-    /* The steps are connected one after the other */
-    .flow li + li::before {
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 7rem entry 15rem;
-    }
-
-    .flow li:last-child::before {
-      animation-range: entry 13rem entry 21rem;
-    }
-
     .progress {
       display: block;
       position: absolute;
@@ -668,6 +1106,17 @@
       transform-origin: left;
       animation: grow linear both;
       animation-timeline: scroll(root);
+    }
+  }
+
+  /* Touch screens have no pointing: the picture moves with your own scrolling */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .shot-window img {
+        animation: page-by linear both;
+        animation-timeline: --shot;
+        animation-range: contain 45% exit 10%;
+      }
     }
   }
 
@@ -682,8 +1131,33 @@
       transition: transform 400ms ease-out;
     }
 
-    .shot:hover img {
-      transform: scale(1.04);
+    .panel[data-lit] {
+      --glow: 1;
+    }
+
+    .project {
+      transition:
+        --glow 350ms,
+        translate 350ms var(--ease-soft);
+    }
+
+    .project[data-lit] {
+      translate: 0 -5px;
+    }
+
+    .project[data-lit] .project-open {
+      border-color: transparent;
+      background: linear-gradient(100deg, var(--color-blue-600), var(--color-purple-600)) border-box;
+    }
+
+    /* Slowly down to the end of the page, quickly back */
+    .shot-window img {
+      transition: transform 900ms var(--ease-soft);
+    }
+
+    .project:is([data-lit], :focus-within) .shot-window img {
+      transform: translateY(calc(100cqh - 100%));
+      transition: transform 5s cubic-bezier(0.4, 0, 0.3, 1) 150ms;
     }
 
     .pointer-light {

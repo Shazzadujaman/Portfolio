@@ -1,16 +1,23 @@
+import Image from 'next/image';
 import Section from '@/components/ui/Section';
 import { job, leadership } from '@/lib/data';
 
 export default function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <article className="panel reveal grid gap-8 p-6 md:p-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
+      <article className="panel reveal grid gap-8 p-6 md:p-8 lg:grid-cols-[19rem_1fr] lg:gap-12">
         <div>
-          <h3 className="text-xl">{job.role}</h3>
-          <p className="mt-1 font-medium text-blue-300">{job.company}</p>
-          <p className="text-slate-400">
-            {job.period}, {job.place.toLowerCase()}
-          </p>
+          <div className="flex items-start gap-3.5">
+            {/* The company name is written next to it, so the logo needs no alt text */}
+            <Image src={job.logo} alt="" width={48} height={48} className="mt-0.5 size-12 shrink-0" />
+            <div>
+              <h3 className="text-xl">{job.role}</h3>
+              <p className="mt-1 font-medium text-blue-300">{job.company}</p>
+              <p className="text-slate-400">
+                {job.period}, {job.place.toLowerCase()}
+              </p>
+            </div>
+          </div>
           <p className="mt-5 text-base">Main stack: {job.stack}.</p>
         </div>
         <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">

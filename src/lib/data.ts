@@ -20,7 +20,7 @@ export const personalInfo = {
   summary:
     'I build backend APIs and AI features with Python, FastAPI and Next.js, working remotely from Kushtia, Bangladesh.',
   bio: [
-    "I’m from Sonapur, Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications.",
+    "I’m from Noakhali, and I live in Kushtia, where I study computer science at Islamic University. I work remotely for NoruvaLabs, mostly on the backend: APIs, databases and AI features, with some Next.js on the frontend. I’ve worked on Noruva AI, a real-time assistant you can talk to, and Torii, a platform that helps people prepare immigration applications.",
     'Outside work I do competitive programming, mostly on Codeforces, and I was on the champion team at the Intra-University Programming Contest. I expect to graduate in 2027, and what I want next is to keep growing as an engineer.',
     'I speak Bangla (native) and English (professional).',
   ],
@@ -103,6 +103,7 @@ export const projects: Project[] = [
 export const job = {
   role: personalInfo.role,
   company: personalInfo.company,
+  logo: '/noruvalabs-logo.png',
   place: 'Remote',
   period: 'June 2026 – Present',
   stack: 'Python, FastAPI, PostgreSQL, SQLAlchemy, Next.js and Git',

@@ -66,6 +66,7 @@ export default function Hero() {
                 width={1000}
                 height={1250}
                 sizes="(max-width: 440px) 104vw, 448px"
+                quality={90}
                 preload
                 fetchPriority="high"
               />

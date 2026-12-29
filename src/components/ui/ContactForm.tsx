@@ -23,9 +23,7 @@ export default function ContactForm({ email }: { email: string }) {
 
   return (
     <form
-      action={`mailto:${email}`}
-      method="post"
-      encType="text/plain"
+      method="dialog" // without scripts the button does nothing, instead of putting the message in the address bar
       onSubmit={submit}
       className="panel reveal flex flex-col gap-3 p-4 md:p-5"
     >

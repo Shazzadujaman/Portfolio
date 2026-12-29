@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, BrainCircuit, PanelsTopLeft, Server, Wrench } from 'lucide-react';
+import SkillLogo from '@/components/ui/SkillLogo';
 
 export interface Skill {
   name: string;
@@ -42,11 +43,15 @@ export default function SkillPicker({ groups }: { groups: SkillGroup[] }) {
                       className="skill skill-button"
                       onClick={() => setChosen(chosen?.name === skill.name ? null : skill)}
                     >
-                      <span className="skill-name">{skill.name}</span>
-                      <span className="skill-note">{skill.note}</span>
+                      <SkillLogo name={skill.name} />
+                      <span>
+                        <span className="skill-name">{skill.name}</span>
+                        <span className="skill-note">{skill.note}</span>
+                      </span>
                     </button>
                   ) : (
                     <span className="skill">
+                      <SkillLogo name={skill.name} />
                       <span className="skill-name">{skill.name}</span>
                     </span>
                   )}
